@@ -52,6 +52,6 @@ For the LFW commands, `lfw-images` can contain the extracted JPG files directly 
 
 ## Langflow
 
-Start Ollama with a local Qwen3 model, then import `Face_comparision/face_comparison_ollama.json` into Langflow 1.13. In **Chat Input**, set **Project Folder** to this repo's absolute path. In the middle **Ollama (Qwen3)** block, select the model shown by `ollama list`. The export defaults to `qwen3-ey:latest`, the name used in the local demo.
+Start Ollama with a local Qwen3 model, then import `Face_comparision/face_comparison_ollama.json` into Langflow 1.13. In **Chat Input**, set **Project Folder** to this repo's absolute path. In the middle **Ollama** block, select the model shown by `ollama list`. The export defaults to `qwen3-ey:latest`, the name used in the local demo.
 
 Open **Playground**, attach two photos to one message, and type `Compare these photos.` **Chat Input** runs OpenCV and adds the verdict to the text prompt. The **Instructions** field controls how Qwen explains the result. The middle block runs Qwen in Ollama and passes the reply to **Chat Output**. [Langflow Chat Input and Output](https://docs.langflow.org/chat-input-and-output)
