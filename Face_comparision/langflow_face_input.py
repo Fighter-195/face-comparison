@@ -3,29 +3,28 @@ import os
 from pathlib import Path
 import subprocess
 
-from lfx.base.models.unified_models import get_llm
-from lfx.components.input_output.chat_output import ChatOutput as BaseChatOutputComponent
+from lfx.components.input_output.chat import ChatInput as BaseChatInputComponent
+from lfx.schema.message import Message
 from lfx.io import StrInput
 from lfx.schema.image import get_file_paths
 
 
-class ChatOutput(BaseChatOutputComponent):
-    display_name = "Compare Photos and Reply"
-    description = "Compare two attached photos with OpenCV and explain the result with local Qwen."
-    minimized = False
-
+class ChatInput(BaseChatInputComponent):
+    description = "Take two photo attachments, run OpenCV, and build the prompt for Ollama."
     inputs = [
-        *BaseChatOutputComponent.inputs,
+        *BaseChatInputComponent.inputs,
         StrInput(name="instructions", display_name="Instructions", value=(
             "Explain the verdict in one short sentence. Call the score a similarity score. "
             "Mention face numbers only when a pair is present. Use the supplied result."
         )),
         StrInput(name="project_folder", display_name="Project Folder", value="", advanced=True),
-        StrInput(name="ollama_model", display_name="Ollama Model", value="qwen3-ey:latest", advanced=True),
     ]
 
-    def convert_to_string(self) -> str:
-        message = self.input_value
+    async def message_response(self) -> Message:
+        message = await super().message_response()
+        return Message(text=self.build_comparison_prompt(message))
+
+    def build_comparison_prompt(self, message) -> str:
         if len(message.files or []) != 2:
             return "Attach exactly two photos to the same message."
         if not self.project_folder:
@@ -56,10 +55,4 @@ class ChatOutput(BaseChatOutputComponent):
             return "OpenCV could not complete the comparison. Check the project folder and models."
 
         result = json.loads(process.stdout)
-        model = get_llm(
-            model=[{"name": self.ollama_model, "provider": "Ollama"}],
-            user_id=self.user_id, temperature=0,
-            ollama_base_url="http://127.0.0.1:11434", overrides={"reasoning": False},
-        )
-        prompt = f"{self.instructions}\nOpenCV result: {json.dumps(result)}\nMessage: {message.text}"
-        return model.invoke(prompt).content
+        return f"{self.instructions}\nOpenCV result: {json.dumps(result)}\nMessage: {message.text}"
