@@ -66,7 +66,7 @@
                 "list": false,
                 "show": true,
                 "multiline": true,
-                "value": "import json\nimport os\nfrom pathlib import Path\nimport subprocess\n\nfrom lfx.components.input_output.chat import ChatInput as BaseChatInputComponent\nfrom lfx.schema.message import Message\nfrom lfx.io import StrInput\nfrom lfx.schema.image import get_file_paths\n\n\nclass ChatInput(BaseChatInputComponent):\n    description = \"Take two photo attachments, run OpenCV, and build the prompt for Ollama.\"\n    inputs = [\n        *BaseChatInputComponent.inputs,\n        StrInput(name=\"instructions\", display_name=\"Instructions\", value=(\n            \"Explain the verdict in one short sentence. Call the score a similarity score. \"\n            \"Mention face numbers only when a pair is present. Use the supplied result.\"\n        )),\n        StrInput(name=\"project_folder\", display_name=\"Project Folder\", value=\"\", advanced=True),\n    ]\n\n    async def message_response(self) -> Message:\n        message = await super().message_response()\n        return Message(text=self.build_comparison_prompt(message))\n\n    def build_comparison_prompt(self, message) -> str:\n        if len(message.files or []) != 2:\n            return \"Attach exactly two photos to the same message.\"\n        if not self.project_folder:\n            return \"Set Project Folder to the folder containing Face_comparision and models.\"\n\n        project = Path(self.project_folder)\n        python = project / \".venv\" / \"Scripts\" / \"python.exe\"\n        if not python.is_file():\n            python = project / \".venv\" / \"bin\" / \"python\"\n        script = project / \"Face_comparision\" / \"compare_for_langflow.py\"\n        paths = get_file_paths(message.files)\n        from lfx.services.deps import get_storage_service\n        storage = get_storage_service()\n        cache = Path(storage.data_dir) / f\"flow-{self.graph.flow_id}\"\n        desktop_cache = Path(os.environ.get(\"APPDATA\", \"\")) / \"com.LangflowDesktop\" / \"cache\" / cache.name\n        folders = [folder for folder in (cache, desktop_cache) if folder.is_dir()]\n        uploads = [next((folder / Path(path).name for folder in folders\n                         if (folder / Path(path).name).is_file()), cache / Path(path).name)\n                   for path in paths]\n        if len(uploads) != 2 or not all(path.is_file() for path in uploads):\n            return \"The two attachments could not be opened. Try uploading them again.\"\n\n        process = subprocess.run(\n            [str(python), \"-B\", str(script), *(str(path) for path in uploads)],\n            cwd=project, capture_output=True, encoding=\"utf-8\", errors=\"replace\", timeout=90,\n        )\n        if process.returncode:\n            return \"OpenCV could not complete the comparison. Check the project folder and models.\"\n\n        result = json.loads(process.stdout)\n        return f\"{self.instructions}\\nOpenCV result: {json.dumps(result)}\\nMessage: {message.text}\"\n",
+                "value": "import json\nimport os\nfrom pathlib import Path\nimport subprocess\n\nfrom lfx.components.input_output.chat import ChatInput as BaseChatInputComponent\nfrom lfx.schema.message import Message\nfrom lfx.io import StrInput\nfrom lfx.schema.image import get_file_paths\nfrom lfx.services.deps import get_storage_service\nfrom lfx.utils.file_path_security import component_file_access_scopes\n\n\nclass ChatInput(BaseChatInputComponent):\n    description = \"Take two photo attachments, run OpenCV, and build the prompt for Ollama.\"\n    inputs = [\n        *BaseChatInputComponent.inputs,\n        StrInput(name=\"instructions\", display_name=\"Instructions\", value=(\n            \"Explain the verdict in one short sentence. Call the score a similarity score. \"\n            \"Mention face numbers only when a pair is present. Use the supplied result.\"\n        )),\n        StrInput(name=\"project_folder\", display_name=\"Project Folder\", value=\"\", advanced=True),\n    ]\n\n    async def message_response(self) -> Message:\n        message = await super().message_response()\n        return Message(text=self.build_comparison_prompt(message))\n\n    def build_comparison_prompt(self, message) -> str:\n        if len(message.files or []) != 2:\n            raise ValueError(\"Attach exactly two photos to the same message.\")\n        if not self.project_folder:\n            raise ValueError(\"Set Project Folder to the folder containing Face_comparision and models.\")\n\n        project = Path(self.project_folder)\n        python = project / \".venv\" / \"Scripts\" / \"python.exe\"\n        if not python.is_file():\n            python = project / \".venv\" / \"bin\" / \"python\"\n        script = project / \"Face_comparision\" / \"compare_for_langflow.py\"\n        paths = get_file_paths(message.files)\n        storage = get_storage_service()\n        roots = [Path(storage.data_dir)]\n        if os.environ.get(\"APPDATA\"):\n            roots.append(Path(os.environ[\"APPDATA\"]) / \"com.LangflowDesktop\" / \"cache\")\n\n        flow_id = str(self.graph.flow_id)\n        scopes = component_file_access_scopes(self)\n        folders = [(root / scope).resolve() for root in roots for scope in scopes]\n        uploads = []\n        for path in paths:\n            path = Path(path)\n            scope = f\"flow-{flow_id}\" if path.parent.name == flow_id else path.parent.name\n            candidates = [(root / scope / path.name).resolve() for root in roots if scope in scopes]\n            uploaded = next((item for item in candidates\n                             if item.parent in folders and item.is_file()), None)\n            if uploaded is None:\n                raise ValueError(\"Could not open an attached photo. Reattach both photos in Playground.\")\n            uploads.append(uploaded)\n        if len(uploads) != 2:\n            raise ValueError(\"Attach exactly two photos to the same message.\")\n\n        process = subprocess.run(\n            [str(python), \"-B\", str(script), *(str(path) for path in uploads)],\n            cwd=project, capture_output=True, encoding=\"utf-8\", errors=\"replace\", timeout=90,\n        )\n        if process.returncode:\n            raise ValueError(\"OpenCV could not complete the comparison. Check the project folder and models.\")\n\n        result = json.loads(process.stdout)\n        if result[\"verdict\"] == \"unreadable_image\":\n            raise ValueError(\"OpenCV could not read one of the photos. Try opening and saving it as JPG or PNG.\")\n        return f\"{self.instructions}\\nOpenCV result: {json.dumps(result)}\\nMessage: {message.text}\"\n",
                 "fileTypes": [],
                 "file_path": "",
                 "password": false,
@@ -328,7 +328,7 @@
             "metadata": {
               "component_class_name": "ChatInput",
               "module": "custom_components.chat_input",
-              "code_hash": "6f1eae0ff8aa",
+              "code_hash": "ef00e4139cc8",
               "dependencies": {
                 "total_dependencies": 1,
                 "dependencies": [
@@ -359,7 +359,7 @@
         "type": "genericNode",
         "measured": {
           "width": 320,
-          "height": 207
+          "height": 303
         }
       },
       {
@@ -1256,7 +1256,7 @@
           "x": 420,
           "y": 0
         },
-        "selected": false,
+        "selected": true,
         "type": "genericNode",
         "positionAbsolute": {
           "x": 420,
@@ -1264,7 +1264,7 @@
         },
         "measured": {
           "width": 320,
-          "height": 371
+          "height": 535
         }
       },
       {
@@ -1545,7 +1545,7 @@
         "type": "genericNode",
         "measured": {
           "width": 320,
-          "height": 207
+          "height": 206
         }
       }
     ],
@@ -1602,9 +1602,9 @@
       }
     ],
     "viewport": {
-      "x": 20,
-      "y": 303.2931034482759,
-      "zoom": 0.9310344827586207
+      "x": 19.7572302505165,
+      "y": 225.90905935202818,
+      "zoom": 0.9323260656622768
     }
   }
 }
