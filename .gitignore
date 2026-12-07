@@ -12,3 +12,5 @@ lfw-images/
 *.mat
 *.zip
 *.tgz
+/data/
+/runs/

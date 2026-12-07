@@ -1,0 +1,201 @@
+policy,method,fold,primary,secondary,primary_cutoff,review_width,secondary_cutoff,calibration_pairs,test_pairs,reviewed,test_false_matches,test_missed_matches
+Max accuracy,AdaFace,1,AdaFace,AdaFace,0.2878821790218353,0.0,,6300,700,0,24,52
+Max accuracy,AdaFace,2,AdaFace,AdaFace,0.2878821790218353,0.0,,6300,700,0,20,52
+Max accuracy,AdaFace,3,AdaFace,AdaFace,0.28499144315719604,0.0,,6300,700,0,24,40
+Max accuracy,AdaFace,4,AdaFace,AdaFace,0.2878821790218353,0.0,,6300,700,0,15,41
+Max accuracy,AdaFace,5,AdaFace,AdaFace,0.28499144315719604,0.0,,6300,700,0,18,27
+Max accuracy,AdaFace,6,AdaFace,AdaFace,0.28804802894592285,0.0,,6300,700,0,15,28
+Max accuracy,AdaFace,7,AdaFace,AdaFace,0.28499144315719604,0.0,,6300,700,0,31,36
+Max accuracy,AdaFace,8,AdaFace,AdaFace,0.28499144315719604,0.0,,6300,700,0,14,31
+Max accuracy,AdaFace,9,AdaFace,AdaFace,0.28499144315719604,0.0,,6300,700,0,29,23
+Max accuracy,AdaFace,10,AdaFace,AdaFace,0.28499144315719604,0.0,,6300,700,0,27,38
+Max accuracy,AuraFace,1,AuraFace,AuraFace,0.2907694876194,0.0,,6300,700,0,1,10
+Max accuracy,AuraFace,2,AuraFace,AuraFace,0.293723464012146,0.0,,6300,700,0,0,6
+Max accuracy,AuraFace,3,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,5,3
+Max accuracy,AuraFace,4,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,2,0
+Max accuracy,AuraFace,5,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,6,5
+Max accuracy,AuraFace,6,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,3,0
+Max accuracy,AuraFace,7,AuraFace,AuraFace,0.28167158365249634,0.0,,6300,700,0,3,7
+Max accuracy,AuraFace,8,AuraFace,AuraFace,0.25134801864624023,0.0,,6300,700,0,2,4
+Max accuracy,AuraFace,9,AuraFace,AuraFace,0.25134801864624023,0.0,,6300,700,0,1,2
+Max accuracy,AuraFace,10,AuraFace,AuraFace,0.2828998863697052,0.0,,6300,700,0,2,9
+Max accuracy,EdgeFace,1,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,150,33
+Max accuracy,EdgeFace,2,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,74,38
+Max accuracy,EdgeFace,3,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,145,29
+Max accuracy,EdgeFace,4,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,126,25
+Max accuracy,EdgeFace,5,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,100,24
+Max accuracy,EdgeFace,6,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,107,29
+Max accuracy,EdgeFace,7,EdgeFace,EdgeFace,0.34004729986190796,0.0,,6300,700,0,142,37
+Max accuracy,EdgeFace,8,EdgeFace,EdgeFace,0.33852705359458923,0.0,,6300,700,0,73,33
+Max accuracy,EdgeFace,9,EdgeFace,EdgeFace,0.3318254053592682,0.0,,6300,700,0,119,28
+Max accuracy,EdgeFace,10,EdgeFace,EdgeFace,0.32933223247528076,0.0,,6300,700,0,118,46
+Max accuracy,FaceNet,1,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,2,3
+Max accuracy,FaceNet,2,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,5,3
+Max accuracy,FaceNet,3,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,4,3
+Max accuracy,FaceNet,4,FaceNet,FaceNet,0.3910360634326935,0.0,,6300,700,0,1,2
+Max accuracy,FaceNet,5,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,5,6
+Max accuracy,FaceNet,6,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,3,2
+Max accuracy,FaceNet,7,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,3,2
+Max accuracy,FaceNet,8,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,1,2
+Max accuracy,FaceNet,9,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,1,2
+Max accuracy,FaceNet,10,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,0,7
+Max accuracy,SFace,1,SFace,SFace,0.4223114848136902,0.0,,6300,700,0,51,70
+Max accuracy,SFace,2,SFace,SFace,0.4273113012313843,0.0,,6300,700,0,25,89
+Max accuracy,SFace,3,SFace,SFace,0.42475923895835876,0.0,,6300,700,0,39,68
+Max accuracy,SFace,4,SFace,SFace,0.4197390079498291,0.0,,6300,700,0,39,66
+Max accuracy,SFace,5,SFace,SFace,0.42886894941329956,0.0,,6300,700,0,30,53
+Max accuracy,SFace,6,SFace,SFace,0.4197390079498291,0.0,,6300,700,0,42,52
+Max accuracy,SFace,7,SFace,SFace,0.4169664978981018,0.0,,6300,700,0,66,64
+Max accuracy,SFace,8,SFace,SFace,0.4223114848136902,0.0,,6300,700,0,26,67
+Max accuracy,SFace,9,SFace,SFace,0.4273113012313843,0.0,,6300,700,0,36,64
+Max accuracy,SFace,10,SFace,SFace,0.42886894941329956,0.0,,6300,700,0,37,69
+Max accuracy,Reject review,1,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2594952881336212,6300,700,54,153,21
+Max accuracy,Reject review,2,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2435024380683899,6300,700,33,74,27
+Max accuracy,Reject review,3,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2435024380683899,6300,700,28,146,19
+Max accuracy,Reject review,4,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2435024380683899,6300,700,32,129,17
+Max accuracy,Reject review,5,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2435024380683899,6300,700,34,104,18
+Max accuracy,Reject review,6,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2435024380683899,6300,700,47,113,13
+Max accuracy,Reject review,7,EdgeFace,AdaFace,0.34004729986190796,0.1,0.2476082295179367,6300,700,42,143,24
+Max accuracy,Reject review,8,EdgeFace,AdaFace,0.33852705359458923,0.1,0.2476082295179367,6300,700,33,77,17
+Max accuracy,Reject review,9,EdgeFace,AdaFace,0.3318254053592682,0.1,0.2435024380683899,6300,700,38,122,14
+Max accuracy,Reject review,10,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2435024380683899,6300,700,46,122,27
+Max accuracy,All rejects review,1,EdgeFace,AdaFace,0.32933223247528076,inf,0.23916372656822205,6300,700,233,156,14
+Max accuracy,All rejects review,2,EdgeFace,AdaFace,0.32933223247528076,inf,0.25182169675827026,6300,700,314,80,20
+Max accuracy,All rejects review,3,EdgeFace,AdaFace,0.32933223247528076,inf,0.23916372656822205,6300,700,234,153,14
+Max accuracy,All rejects review,4,EdgeFace,AdaFace,0.32933223247528076,inf,0.24348865449428558,6300,700,249,130,15
+Max accuracy,All rejects review,5,EdgeFace,AdaFace,0.32933223247528076,inf,0.24348865449428558,6300,700,274,104,14
+Max accuracy,All rejects review,6,EdgeFace,AdaFace,0.32933223247528076,inf,0.24348865449428558,6300,700,272,114,8
+Max accuracy,All rejects review,7,EdgeFace,AdaFace,0.34004729986190796,inf,0.24348865449428558,6300,700,245,144,16
+Max accuracy,All rejects review,8,EdgeFace,AdaFace,0.33852705359458923,inf,0.24348865449428558,6300,700,310,77,15
+Max accuracy,All rejects review,9,EdgeFace,AdaFace,0.3318254053592682,inf,0.23916372656822205,6300,700,259,123,7
+Max accuracy,All rejects review,10,EdgeFace,AdaFace,0.32933223247528076,inf,0.24348865449428558,6300,700,278,124,16
+Max accuracy,Accept review,1,EdgeFace,AdaFace,0.32933223247528076,0.1,0.267048716545105,6300,700,69,114,40
+Max accuracy,Accept review,2,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2850506901741028,6300,700,68,52,50
+Max accuracy,Accept review,3,EdgeFace,AdaFace,0.32933223247528076,0.1,0.24671843647956848,6300,700,66,125,35
+Max accuracy,Accept review,4,EdgeFace,AdaFace,0.32933223247528076,0.1,0.267048716545105,6300,700,57,107,30
+Max accuracy,Accept review,5,EdgeFace,AdaFace,0.32933223247528076,0.1,0.267048716545105,6300,700,64,80,27
+Max accuracy,Accept review,6,EdgeFace,AdaFace,0.32933223247528076,0.1,0.267048716545105,6300,700,64,81,35
+Max accuracy,Accept review,7,EdgeFace,AdaFace,0.34004729986190796,0.1,0.267048716545105,6300,700,63,115,44
+Max accuracy,Accept review,8,EdgeFace,AdaFace,0.33852705359458923,0.1,0.267048716545105,6300,700,58,56,38
+Max accuracy,Accept review,9,EdgeFace,AdaFace,0.3318254053592682,0.1,0.26735377311706543,6300,700,68,93,34
+Max accuracy,Accept review,10,EdgeFace,AdaFace,0.32933223247528076,0.1,0.267048716545105,6300,700,59,97,51
+Max accuracy,Two-sided review,1,EdgeFace,AdaFace,0.32933223247528076,0.1,0.265525758266449,6300,700,123,117,28
+Max accuracy,Two-sided review,2,EdgeFace,AdaFace,0.32933223247528076,0.1,0.265525758266449,6300,700,101,52,39
+Max accuracy,Two-sided review,3,EdgeFace,AdaFace,0.32933223247528076,0.1,0.24665036797523499,6300,700,94,126,25
+Max accuracy,Two-sided review,4,EdgeFace,AdaFace,0.32933223247528076,0.1,0.24665036797523499,6300,700,89,109,23
+Max accuracy,Two-sided review,5,EdgeFace,AdaFace,0.32933223247528076,0.1,0.24665036797523499,6300,700,98,85,20
+Max accuracy,Two-sided review,6,EdgeFace,AdaFace,0.32933223247528076,0.1,0.24665036797523499,6300,700,111,87,18
+Max accuracy,Two-sided review,7,EdgeFace,AdaFace,0.34004729986190796,0.1,0.265525758266449,6300,700,105,117,34
+Max accuracy,Two-sided review,8,EdgeFace,AdaFace,0.33852705359458923,0.1,0.2491539716720581,6300,700,91,63,20
+Max accuracy,Two-sided review,9,EdgeFace,AdaFace,0.3318254053592682,0.1,0.2491539716720581,6300,700,106,97,20
+Max accuracy,Two-sided review,10,EdgeFace,AdaFace,0.32933223247528076,0.1,0.2491539716720581,6300,700,105,103,31
+Max accuracy,Two-sided review,1,EdgeFace,AuraFace,0.32933223247528076,0.1,0.24453012645244598,6300,700,123,113,15
+Max accuracy,Two-sided review,2,EdgeFace,AuraFace,0.32933223247528076,0.1,0.24453012645244598,6300,700,101,48,21
+Max accuracy,Two-sided review,3,EdgeFace,AuraFace,0.32933223247528076,0.1,0.24453012645244598,6300,700,94,113,19
+Max accuracy,Two-sided review,4,EdgeFace,AuraFace,0.32933223247528076,0.1,0.24453012645244598,6300,700,89,102,13
+Max accuracy,Two-sided review,5,EdgeFace,AuraFace,0.32933223247528076,0.1,0.24453012645244598,6300,700,98,75,18
+Max accuracy,Two-sided review,6,EdgeFace,AuraFace,0.32933223247528076,0.1,0.24453012645244598,6300,700,111,79,8
+Max accuracy,Two-sided review,7,EdgeFace,AuraFace,0.34004729986190796,0.1,0.24137693643569946,6300,700,105,109,23
+Max accuracy,Two-sided review,8,EdgeFace,AuraFace,0.33852705359458923,0.1,0.24453012645244598,6300,700,91,55,15
+Max accuracy,Two-sided review,9,EdgeFace,AuraFace,0.3318254053592682,0.1,0.24453012645244598,6300,700,106,91,11
+Max accuracy,Two-sided review,10,EdgeFace,AuraFace,0.32933223247528076,0.1,0.2502317726612091,6300,700,105,91,23
+1% calibration FMR,AdaFace,1,AdaFace,AdaFace,0.38193434476852417,0.0,,6300,700,0,1,109
+1% calibration FMR,AdaFace,2,AdaFace,AdaFace,0.3786724805831909,0.0,,6300,700,0,5,104
+1% calibration FMR,AdaFace,3,AdaFace,AdaFace,0.3811734914779663,0.0,,6300,700,0,4,79
+1% calibration FMR,AdaFace,4,AdaFace,AdaFace,0.38170182704925537,0.0,,6300,700,0,2,94
+1% calibration FMR,AdaFace,5,AdaFace,AdaFace,0.3814476728439331,0.0,,6300,700,0,3,80
+1% calibration FMR,AdaFace,6,AdaFace,AdaFace,0.3814476728439331,0.0,,6300,700,0,3,75
+1% calibration FMR,AdaFace,7,AdaFace,AdaFace,0.38108474016189575,0.0,,6300,700,0,4,81
+1% calibration FMR,AdaFace,8,AdaFace,AdaFace,0.3814476728439331,0.0,,6300,700,0,3,100
+1% calibration FMR,AdaFace,9,AdaFace,AdaFace,0.3782903254032135,0.0,,6300,700,0,7,82
+1% calibration FMR,AdaFace,10,AdaFace,AdaFace,0.38108474016189575,0.0,,6300,700,0,4,93
+1% calibration FMR,AuraFace,1,AuraFace,AuraFace,0.24084347486495972,0.0,,6300,700,0,4,3
+1% calibration FMR,AuraFace,2,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,2,1
+1% calibration FMR,AuraFace,3,AuraFace,AuraFace,0.2346673309803009,0.0,,6300,700,0,6,3
+1% calibration FMR,AuraFace,4,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,2,0
+1% calibration FMR,AuraFace,5,AuraFace,AuraFace,0.2346673309803009,0.0,,6300,700,0,6,5
+1% calibration FMR,AuraFace,6,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,3,0
+1% calibration FMR,AuraFace,7,AuraFace,AuraFace,0.23747877776622772,0.0,,6300,700,0,5,3
+1% calibration FMR,AuraFace,8,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,2,3
+1% calibration FMR,AuraFace,9,AuraFace,AuraFace,0.24081218242645264,0.0,,6300,700,0,1,1
+1% calibration FMR,AuraFace,10,AuraFace,AuraFace,0.23747877776622772,0.0,,6300,700,0,4,6
+1% calibration FMR,EdgeFace,1,EdgeFace,EdgeFace,0.7431389093399048,0.0,,6300,700,0,6,305
+1% calibration FMR,EdgeFace,2,EdgeFace,EdgeFace,0.7462797164916992,0.0,,6300,700,0,1,310
+1% calibration FMR,EdgeFace,3,EdgeFace,EdgeFace,0.745598316192627,0.0,,6300,700,0,3,299
+1% calibration FMR,EdgeFace,4,EdgeFace,EdgeFace,0.7462797164916992,0.0,,6300,700,0,2,290
+1% calibration FMR,EdgeFace,5,EdgeFace,EdgeFace,0.7472058534622192,0.0,,6300,700,0,0,302
+1% calibration FMR,EdgeFace,6,EdgeFace,EdgeFace,0.7438161373138428,0.0,,6300,700,0,5,297
+1% calibration FMR,EdgeFace,7,EdgeFace,EdgeFace,0.7448887228965759,0.0,,6300,700,0,4,295
+1% calibration FMR,EdgeFace,8,EdgeFace,EdgeFace,0.7462797164916992,0.0,,6300,700,0,1,291
+1% calibration FMR,EdgeFace,9,EdgeFace,EdgeFace,0.7448887228965759,0.0,,6300,700,0,4,304
+1% calibration FMR,EdgeFace,10,EdgeFace,EdgeFace,0.7397016882896423,0.0,,6300,700,0,8,290
+1% calibration FMR,FaceNet,1,FaceNet,FaceNet,0.3797547519207001,0.0,,6300,700,0,3,3
+1% calibration FMR,FaceNet,2,FaceNet,FaceNet,0.36199116706848145,0.0,,6300,700,0,6,3
+1% calibration FMR,FaceNet,3,FaceNet,FaceNet,0.36199116706848145,0.0,,6300,700,0,6,3
+1% calibration FMR,FaceNet,4,FaceNet,FaceNet,0.3750517964363098,0.0,,6300,700,0,3,1
+1% calibration FMR,FaceNet,5,FaceNet,FaceNet,0.3603595495223999,0.0,,6300,700,0,7,6
+1% calibration FMR,FaceNet,6,FaceNet,FaceNet,0.3750517964363098,0.0,,6300,700,0,3,2
+1% calibration FMR,FaceNet,7,FaceNet,FaceNet,0.3750517964363098,0.0,,6300,700,0,4,2
+1% calibration FMR,FaceNet,8,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,1,2
+1% calibration FMR,FaceNet,9,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,1,2
+1% calibration FMR,FaceNet,10,FaceNet,FaceNet,0.39055535197257996,0.0,,6300,700,0,0,7
+1% calibration FMR,SFace,1,SFace,SFace,0.5737253427505493,0.0,,6300,700,0,4,170
+1% calibration FMR,SFace,2,SFace,SFace,0.5741603374481201,0.0,,6300,700,0,3,196
+1% calibration FMR,SFace,3,SFace,SFace,0.5753697156906128,0.0,,6300,700,0,2,155
+1% calibration FMR,SFace,4,SFace,SFace,0.5741603374481201,0.0,,6300,700,0,3,161
+1% calibration FMR,SFace,5,SFace,SFace,0.5707972049713135,0.0,,6300,700,0,6,152
+1% calibration FMR,SFace,6,SFace,SFace,0.5736480951309204,0.0,,6300,700,0,4,165
+1% calibration FMR,SFace,7,SFace,SFace,0.5714942812919617,0.0,,6300,700,0,5,163
+1% calibration FMR,SFace,8,SFace,SFace,0.5744109153747559,0.0,,6300,700,0,3,171
+1% calibration FMR,SFace,9,SFace,SFace,0.5753697156906128,0.0,,6300,700,0,2,182
+1% calibration FMR,SFace,10,SFace,SFace,0.5741603374481201,0.0,,6300,700,0,3,169
+1% calibration FMR,Reject review,1,EdgeFace,AdaFace,0.7431389093399048,0.1,0.49282020330429077,6300,700,105,6,254
+1% calibration FMR,Reject review,2,EdgeFace,AdaFace,0.7462797164916992,0.1,0.49281448125839233,6300,700,82,1,258
+1% calibration FMR,Reject review,3,EdgeFace,AdaFace,0.745598316192627,0.1,0.49281448125839233,6300,700,105,3,237
+1% calibration FMR,Reject review,4,EdgeFace,AdaFace,0.7462797164916992,0.08,0.411754310131073,6300,700,75,3,242
+1% calibration FMR,Reject review,5,EdgeFace,AdaFace,0.7472058534622192,0.1,0.49281448125839233,6300,700,97,0,244
+1% calibration FMR,Reject review,6,EdgeFace,AdaFace,0.7438161373138428,0.1,0.49281448125839233,6300,700,77,5,250
+1% calibration FMR,Reject review,7,EdgeFace,AdaFace,0.7448887228965759,0.08,0.41931793093681335,6300,700,70,5,247
+1% calibration FMR,Reject review,8,EdgeFace,AdaFace,0.7462797164916992,0.1,0.49281448125839233,6300,700,80,1,238
+1% calibration FMR,Reject review,9,EdgeFace,AdaFace,0.7448887228965759,0.1,0.49281448125839233,6300,700,91,4,253
+1% calibration FMR,Reject review,10,EdgeFace,AdaFace,0.7397016882896423,0.1,0.49281448125839233,6300,700,79,8,250
+1% calibration FMR,All rejects review,1,EdgeFace,AdaFace,0.7431389093399048,inf,0.49282020330429077,6300,700,649,6,201
+1% calibration FMR,All rejects review,2,EdgeFace,AdaFace,0.7462797164916992,inf,0.49281448125839233,6300,700,659,1,196
+1% calibration FMR,All rejects review,3,EdgeFace,AdaFace,0.745598316192627,inf,0.49281448125839233,6300,700,646,3,186
+1% calibration FMR,All rejects review,4,EdgeFace,AdaFace,0.7462797164916992,inf,0.4883492887020111,6300,700,638,2,181
+1% calibration FMR,All rejects review,5,EdgeFace,AdaFace,0.7472058534622192,inf,0.49281448125839233,6300,700,652,0,180
+1% calibration FMR,All rejects review,6,EdgeFace,AdaFace,0.7438161373138428,inf,0.49281448125839233,6300,700,642,5,172
+1% calibration FMR,All rejects review,7,EdgeFace,AdaFace,0.7448887228965759,inf,0.4883492887020111,6300,700,641,5,174
+1% calibration FMR,All rejects review,8,EdgeFace,AdaFace,0.7462797164916992,inf,0.49281448125839233,6300,700,640,1,176
+1% calibration FMR,All rejects review,9,EdgeFace,AdaFace,0.7448887228965759,inf,0.49281448125839233,6300,700,650,4,189
+1% calibration FMR,All rejects review,10,EdgeFace,AdaFace,0.7397016882896423,inf,0.49281448125839233,6300,700,632,8,186
+1% calibration FMR,Accept review,1,EdgeFace,AdaFace,0.7431389093399048,0.08,0.31200456619262695,6300,700,36,1,305
+1% calibration FMR,Accept review,2,EdgeFace,AdaFace,0.7462797164916992,0.1,0.31200456619262695,6300,700,31,0,310
+1% calibration FMR,Accept review,3,EdgeFace,AdaFace,0.745598316192627,0.1,0.31200456619262695,6300,700,43,3,299
+1% calibration FMR,Accept review,4,EdgeFace,AdaFace,0.7462797164916992,0.1,0.3191845715045929,6300,700,48,1,292
+1% calibration FMR,Accept review,5,EdgeFace,AdaFace,0.7472058534622192,0.1,0.31200456619262695,6300,700,38,0,302
+1% calibration FMR,Accept review,6,EdgeFace,AdaFace,0.7438161373138428,0.08,0.31200456619262695,6300,700,45,4,297
+1% calibration FMR,Accept review,7,EdgeFace,AdaFace,0.7448887228965759,0.1,0.31200456619262695,6300,700,52,1,295
+1% calibration FMR,Accept review,8,EdgeFace,AdaFace,0.7462797164916992,0.1,0.31200456619262695,6300,700,48,1,291
+1% calibration FMR,Accept review,9,EdgeFace,AdaFace,0.7448887228965759,0.08,0.31200456619262695,6300,700,37,3,304
+1% calibration FMR,Accept review,10,EdgeFace,AdaFace,0.7397016882896423,0.08,0.3092084527015686,6300,700,45,1,290
+1% calibration FMR,Two-sided review,1,EdgeFace,AdaFace,0.7431389093399048,0.1,0.332016259431839,6300,700,142,1,225
+1% calibration FMR,Two-sided review,2,EdgeFace,AdaFace,0.7462797164916992,0.1,0.3261222541332245,6300,700,113,3,240
+1% calibration FMR,Two-sided review,3,EdgeFace,AdaFace,0.745598316192627,0.1,0.31633397936820984,6300,700,148,7,217
+1% calibration FMR,Two-sided review,4,EdgeFace,AdaFace,0.7462797164916992,0.1,0.3328567445278168,6300,700,155,1,216
+1% calibration FMR,Two-sided review,5,EdgeFace,AdaFace,0.7472058534622192,0.1,0.3261222541332245,6300,700,135,3,219
+1% calibration FMR,Two-sided review,6,EdgeFace,AdaFace,0.7438161373138428,0.1,0.3261222541332245,6300,700,125,4,233
+1% calibration FMR,Two-sided review,7,EdgeFace,AdaFace,0.7448887228965759,0.1,0.3191845715045929,6300,700,152,6,217
+1% calibration FMR,Two-sided review,8,EdgeFace,AdaFace,0.7462797164916992,0.1,0.332016259431839,6300,700,128,1,224
+1% calibration FMR,Two-sided review,9,EdgeFace,AdaFace,0.7448887228965759,0.1,0.32411420345306396,6300,700,132,4,226
+1% calibration FMR,Two-sided review,10,EdgeFace,AdaFace,0.7397016882896423,0.1,0.32895639538764954,6300,700,131,4,235
+1% calibration FMR,Two-sided review,1,EdgeFace,AuraFace,0.7431389093399048,0.1,0.2116033434867859,6300,700,142,1,219
+1% calibration FMR,Two-sided review,2,EdgeFace,AuraFace,0.7462797164916992,0.1,0.24902912974357605,6300,700,113,0,236
+1% calibration FMR,Two-sided review,3,EdgeFace,AuraFace,0.745598316192627,0.1,0.24902912974357605,6300,700,148,1,216
+1% calibration FMR,Two-sided review,4,EdgeFace,AuraFace,0.7462797164916992,0.1,0.24902912974357605,6300,700,155,1,210
+1% calibration FMR,Two-sided review,5,EdgeFace,AuraFace,0.7472058534622192,0.1,0.24902912974357605,6300,700,135,0,217
+1% calibration FMR,Two-sided review,6,EdgeFace,AuraFace,0.7438161373138428,0.1,0.2116033434867859,6300,700,125,2,231
+1% calibration FMR,Two-sided review,7,EdgeFace,AuraFace,0.7448887228965759,0.1,0.24902912974357605,6300,700,152,0,217
+1% calibration FMR,Two-sided review,8,EdgeFace,AuraFace,0.7462797164916992,0.1,0.24902912974357605,6300,700,128,0,223
+1% calibration FMR,Two-sided review,9,EdgeFace,AuraFace,0.7448887228965759,0.1,0.24902912974357605,6300,700,132,0,224
+1% calibration FMR,Two-sided review,10,EdgeFace,AuraFace,0.7397016882896423,0.1,0.24902912974357605,6300,700,131,0,231

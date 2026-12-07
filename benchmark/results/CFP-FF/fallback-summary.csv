@@ -1,0 +1,13 @@
+primary,fallback,pairs,scored,correct,accuracy_all,false_matches,missed_matches,fallback_pairs,fallback_correct,added_false_matches,added_missed_matches
+EdgeFace,None,7000,6806,6765,0.9664285714285714,11,30,0,0,0,0
+EdgeFace,AdaFace,7000,7000,6932,0.9902857142857143,15,53,194,167,4,23
+EdgeFace,AuraFace,7000,7000,6958,0.994,11,31,194,193,0,1
+EdgeFace,EdgeFace,7000,7000,6915,0.9878571428571429,34,51,194,150,23,21
+EdgeFace,FaceNet,7000,7000,6956,0.9937142857142857,12,32,194,191,1,2
+EdgeFace,SFace,7000,7000,6910,0.9871428571428571,17,73,194,145,6,43
+EdgeFace + AdaFace review,None,7000,6806,6777,0.9681428571428572,6,23,0,0,0,0
+EdgeFace + AdaFace review,AdaFace,7000,7000,6944,0.992,10,46,194,167,4,23
+EdgeFace + AdaFace review,AuraFace,7000,7000,6970,0.9957142857142857,6,24,194,193,0,1
+EdgeFace + AdaFace review,EdgeFace,7000,7000,6927,0.9895714285714285,29,44,194,150,23,21
+EdgeFace + AdaFace review,FaceNet,7000,7000,6968,0.9954285714285714,7,25,194,191,1,2
+EdgeFace + AdaFace review,SFace,7000,7000,6922,0.9888571428571429,12,66,194,145,6,43
