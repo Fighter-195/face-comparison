@@ -1,0 +1,1 @@
+dist/face-comparison-model-weights.zip filter=lfs diff=lfs merge=lfs -text
