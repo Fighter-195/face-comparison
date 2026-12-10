@@ -67,7 +67,7 @@ For a local operator, use one process and a short bounded queue. Additional requ
 
 [Concurrency summary](../runs/verification-audit/face_transformer_http_summary.csv) · [Per-request results](../runs/verification-audit/face_transformer_http_requests.csv)
 
-**Where the earlier 400 ms came from.** The original AdaFace IR-101 HTTP service took **396.2 ms typically** on the aligned route, across four uploads of one CALFW pair. Page 2's **242 ms** comes from a separate 64-pair CALFW CPU run of the cascade. The **102 ms** FaceTransformer result comes from 32 XQLFW uploads. [Original AdaFace request log](../runs/verification-audit/api_http_requests.csv)
+**Where the earlier 400 ms came from.** The original AdaFace IR-101 HTTP service took **396.2 ms per comparison** on the aligned route (median of four runs of the same CALFW pair). Page 2's **242 ms per comparison** is the median for 64 CALFW pairs run one at a time in a separate cascade test. FaceTransformer's **102 ms per comparison** is the median for 32 XQLFW uploads. [Original AdaFace request log](../runs/verification-audit/api_http_requests.csv)
 
 <!-- page -->
 ## How the pipelines improved and where to use them
