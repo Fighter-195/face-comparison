@@ -81,9 +81,9 @@ def build_table(lines):
     count = len(headings)
     if any(len(row) != count for row in cells):
         raise ValueError(f"Inconsistent table columns: {headings}")
-    wide = headings[0] == "Data" and count == 17
+    wide = headings[0] == "Data" and count == 13
     if wide:
-        widths = [42, 134, 61, 33, 35, 39, 38, 46, 34, 39, 35, 39, 33, 34, 31, 31, 31]
+        widths = [48, 180, 53, 49, 46, 45, 45, 45, 45, 43, 42, 42, 43]
     elif count == 2:
         weights = (.30, .70)
     elif count == 10:
@@ -187,19 +187,14 @@ def combined_table():
         "FaceTransformer + landmark retry + crop fallback": "FaceTransformer + retry + crop",
     }
     for r in export():
-        source_tag = r["timing_source"][0]
-        borrowed = (r["dataset"] == "XQLFW" and source_tag == "A") or (r["dataset"] == "CALFW" and source_tag == "C")
         rows.append([
             r["dataset"], short_names.get(r["configuration"], r["configuration"]),
-            f'{float(r["p50"]):.0f} {source_tag}{"*" if borrowed else ""}',
-            f'{float(r["cpu_ms"]):.0f}', f'{r["effective_cpu_cores"]:.1f}', f'{float(r["rss"]):.0f}',
             f'{r["encoder_weights_mib"]:.1f}', f'{r["encoder_parameters_or_initializers"] / 1e6:.2f}',
             f'{r["correct"]}/{r["attempts"]}',
             *(f'{r[key] * 100:.2f}' for key in ("correct_per_attempt", "coverage", "precision", "recall", "f1", "fmr", "fnmr")),
             f'{r["fp"]}/{r["fn"]}',
         ])
-    return markdown_table(["Data", "Configuration", "Typical time (ms)", "CPU work (ms)", "CPU cores", "Memory (MiB)",
-                           "Wt MiB", "Count M", "Right/N", "Acc.", "Cov.", "Prec.", "Recall",
+    return markdown_table(["Data", "Configuration", "Wt MiB", "Count M", "Right/N", "Acc.", "Cov.", "Prec.", "Recall",
                            "F1", "FMR", "FNMR", "FP/FN"], rows)
 
 

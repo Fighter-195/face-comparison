@@ -32,15 +32,13 @@ Accuracy = (TP + TN) / all pairs (abstentions remain in denominator); Coverage =
 <!-- wide -->
 ## Model and pipeline comparison
 
-**Typical time** is the middle time (median) for a pair after the model has loaded. This is called warm processing. It covers reading both photos, finding and aligning faces, and making a decision. Right/N counts correct decisions out of all attempts. Accuracy, coverage, precision, recall, F1, FMR and FNMR are percentages.
+Every accuracy row uses all held-out pairs from the named dataset. An abstention stays in the denominator. Right/N counts correct decisions out of all attempts. Accuracy, coverage, precision, recall, F1, FMR and FNMR are percentages.
 
 {{COMPARISON}}
 
-A: 24 aligned CALFW pairs/encoder. B: 64 test pairs/dataset (CALFW: 63 primary / 0 review / 1 fallback without review; 62 / 1 / 1 with EdgeFace review; XQLFW: 50 / 0 / 14 with 0 review calls, so XQLFW `238 B` vs `242 B` does not estimate review cost; forced two-model review = 256 ms). C: 32 XQLFW API calls, one at a time. `*` marks timing borrowed from the other dataset (`A*` on XQLFW; `C*` on CALFW FaceTransformer) and also applies to the CPU work, CPU cores, and Memory fields from that profile.
+Wt is the encoder file size in MiB. It excludes detector and alignment files. Count is the number of parameters or stored values, in millions.
 
-**CPU work** sums time across app threads, so multi-core work exceeds wait time; **CPU cores** (formerly 400% = ~4 cores) is average logical cores used. Memory is peak app RSS. Wt is encoder file size only (excludes shared YuNet 0.2 MiB, SFace 36.9 MiB, Intel 3.1 MiB / MediaPipe). Count is parameters/initializers in millions.
-
-[Combined metrics and exact timings](../runs/verification-audit/mentor_combined_metrics.csv) · [Full variant metrics](../runs/verification-audit/metrics.csv)
+The next page compares CPU speed only for the two released APIs, using identical photos for each comparison. [Full verification metrics](../runs/verification-audit/metrics.csv)
 
 <!-- page -->
 ## CPU processing and concurrent uploads
