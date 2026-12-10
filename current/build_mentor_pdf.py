@@ -88,6 +88,8 @@ def build_table(lines):
         weights = (.30, .70)
     elif count == 10:
         weights = (.225, .132, *([.643 / 8] * 8))
+    elif count == 9 and headings[1] == "Released API":
+        weights = (.09, .27, .09, .09, .10, .10, .08, .09, .09)
     elif count == 9:
         weights = (.28, *[(.72 / (count - 1))] * (count - 1))
     elif count == 3:
@@ -185,9 +187,11 @@ def combined_table():
         "FaceTransformer + landmark retry + crop fallback": "FaceTransformer + retry + crop",
     }
     for r in export():
+        source_tag = r["timing_source"][0]
+        borrowed = (r["dataset"] == "XQLFW" and source_tag == "A") or (r["dataset"] == "CALFW" and source_tag == "C")
         rows.append([
             r["dataset"], short_names.get(r["configuration"], r["configuration"]),
-            f'{float(r["p50"]):.0f} {r["timing_source"][0]}',
+            f'{float(r["p50"]):.0f} {source_tag}{"*" if borrowed else ""}',
             f'{float(r["cpu_ms"]):.0f}', f'{r["effective_cpu_cores"]:.1f}', f'{float(r["rss"]):.0f}',
             f'{r["encoder_weights_mib"]:.1f}', f'{r["encoder_parameters_or_initializers"] / 1e6:.2f}',
             f'{r["correct"]}/{r["attempts"]}',
@@ -197,6 +201,16 @@ def combined_table():
     return markdown_table(["Data", "Configuration", "Typical time (ms)", "CPU work (ms)", "CPU cores", "Memory (MiB)",
                            "Wt MiB", "Count M", "Right/N", "Acc.", "Cov.", "Prec.", "Recall",
                            "F1", "FMR", "FNMR", "FP/FN"], rows)
+
+
+def matched_table():
+    return markdown_table(
+        ["Data", "Released API", "Med ms", "p95 ms", "Client p95", "CPU ms", "Cores", "RSS MiB", "Fallback"],
+        [[r["dataset"], r["api"], f'{float(r["processing_p50_ms"]):.1f}', f'{float(r["processing_p95_ms"]):.1f}',
+          f'{float(r["client_p95_ms"]):.1f}', f'{float(r["cpu_mean_ms"]):.1f}',
+          f'{float(r["effective_cpu_cores"]):.2f}', f'{float(r["rss_max_mib"]):.1f}', f'{r["fallback"]}/{r["pairs"]}']
+         for r in read("matched_api_summary.csv")],
+    )
 
 
 def concurrency_table():
@@ -214,7 +228,9 @@ def main():
     fonts()
     style = styles()
     summary = (REPORTS / "Mentor summary.md").read_text(encoding="utf-8")
-    summary = summary.replace("{{COMPARISON}}", combined_table()).replace("{{HTTP}}", concurrency_table())
+    summary = (summary.replace("{{COMPARISON}}", combined_table())
+                      .replace("{{MATCHED}}", matched_table())
+                      .replace("{{HTTP}}", concurrency_table()))
     summary = summary.replace("{{PLOTS}}", (REPORTS / "Plot guide.md").read_text(encoding="utf-8"))
     story = []
     for index, section in enumerate(summary.split("<!-- page -->")):

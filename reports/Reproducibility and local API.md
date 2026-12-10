@@ -54,3 +54,12 @@ Use the installed API Python environment and point `--model-dir` at the folder p
 ```
 
 The legacy scripts use saved paired evidence for both datasets to verify sampled live routes and verdicts. Run the timing jobs sequentially. Process CPU time counts model-worker threads. Elapsed processing and HTTP latency also reflect scheduler contention and the input mix.
+### Repeat the matched API comparison
+
+The benchmark runs the release ZIPs against the same image bytes and saves per-request timings. Use the prepared workspace with CALFW and XQLFW images, the landmark cache, and the benchmark environments. The original API ZIP is also kept under `archive/local-api/` in the release checkout. Restore the original encoder files under `models/` from their authorized sources.
+
+```powershell
+& '.\.venv-cuda\Scripts\python.exe' current/benchmark_matched_apis.py --legacy-python '.venv-cuda/Scripts/python.exe' --final-python 'local_api/.venv/Scripts/python.exe' --final-models 'local_api/models'
+```
+
+Run `local_api\Setup.cmd` before this command to create the final package environment and its model directory. The released timings were collected using PyTorch 2.11.0+cu128 on CPU and OpenCV 4.13.0 for the legacy API, and OpenVINO 2025.4.1 and OpenCV 4.11.0 for FaceTransformer. Use the same versions and inputs when comparing against the archived run.

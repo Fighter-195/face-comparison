@@ -7,10 +7,11 @@ CPU-based one-to-one face verification on CALFW and XQLFW. The local study separ
 | CALFW | AdaFace IR-101 + EdgeFace review + FaceNet fallback | 856/914 | 93.65% |
 | XQLFW | FaceTransformer + landmark retry + center-crop fallback | 836/874 | 95.65% |
 
-The XQLFW result is an exploratory replay on a cohort used in earlier iterations. The older 95.23% result is from CALFW's 6,000-pair fold protocol with a fresh threshold per fold. The mentor report explains the distinction and gives the model-by-model metrics, runtime conditions, plots and data limitations.
+Both test cohorts were reused during development, so the headline results are exploratory. The older 95.23% result is from CALFW's 6,000-pair fold protocol with a fresh threshold per fold. The mentor report explains the distinction and gives the model-by-model metrics, runtime conditions, plots and data limitations.
 
 - [Mentor report (PDF)](reports/Face%20verification%20benchmark%20-%20Mentor%20report.pdf)
 - [One-table model comparison](runs/verification-audit/mentor_combined_metrics.csv)
+- [Matched API processing times](runs/verification-audit/matched_api_summary.csv)
 - [Final API concurrency results](runs/verification-audit/face_transformer_http_summary.csv)
 - [Benchmark methods and detailed audit](reports/Face%20verification%20benchmark%20audit.md)
 - [Final cutoff and score plot](runs/verification-audit/XQLFW-final-cosine-cutoffs.png)
