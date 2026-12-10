@@ -59,13 +59,15 @@ Each app copy can run one comparison at a time and take up to eight comparisons 
 
 With one app copy, eight uploads at once kept the slower processing time near 136 ms. The slower total time rose from 153 ms to 887 ms because the uploads waited in line. Using two copies brought the total down to 573 ms at the same load. The two copies shared the CPU and each had a shorter line.
 
-With 16 uploads at once, one copy accepted 96 of 192 attempts. Two copies accepted all 192. Read the accepted count beside the times because the times describe accepted requests. We checked each accepted result against the saved benchmark. The earlier 162 ms figure came from a separate run with different test pairs and stays in the audit.
+With 16 uploads at once, one copy accepted 96 of 192 attempts. Two copies accepted all 192. The reported times use accepted requests. We checked each accepted result against the saved benchmark.
 
 ### How to handle multiple requests
 
 For a local operator, use one process and a short bounded queue. Additional requests can wait without running the same model concurrently. When the queue fills, return 503 and have the caller retry after a short delay. For repeated bursts, run two independent processes and route requests across them. Each process holds its own model in memory. Repeat this load test with your actual request pattern before choosing queue capacity or replica count.
 
 [Concurrency summary](../runs/verification-audit/face_transformer_http_summary.csv) · [Per-request results](../runs/verification-audit/face_transformer_http_requests.csv)
+
+**Where the earlier 400 ms came from.** The original AdaFace IR-101 HTTP service took **396.2 ms typically** on the aligned route, across four uploads of one CALFW pair. Page 2's **242 ms** comes from a separate 64-pair CALFW CPU run of the cascade. The **102 ms** FaceTransformer result comes from 32 XQLFW uploads. [Original AdaFace request log](../runs/verification-audit/api_http_requests.csv)
 
 <!-- page -->
 ## How the pipelines improved and where to use them
