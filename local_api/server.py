@@ -1,17 +1,18 @@
 """Serve the benchmarked XQLFW FaceTransformer policy over loopback."""
 
 import argparse
+from asyncio import Semaphore
 from contextlib import asynccontextmanager
 import os
 from pathlib import Path
 import sys
-from threading import Lock
 from time import perf_counter, process_time
 
 os.environ.setdefault("OPENCV_IO_MAX_IMAGE_PIXELS", "12000000")
 
 import cv2
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 import numpy as np
 import psutil
@@ -29,6 +30,14 @@ MAX_BYTES = 12 * 1024 * 1024
 MAX_PIXELS = 12_000_000
 PROCESS = psutil.Process()
 MIB = 1024 * 1024
+DEFAULT_MAX_PENDING = 8
+
+
+def max_pending(value):
+    capacity = int(value)
+    if capacity < 1:
+        raise ValueError("max pending must be at least 1")
+    return capacity
 
 
 @asynccontextmanager
@@ -43,7 +52,9 @@ async def lifespan(app):
     with pipeline.make_mesh() as mesh:
         app.state.pipeline = pipeline
         app.state.mesh = mesh
-        app.state.lock = Lock()
+        app.state.inference = Semaphore(1)
+        app.state.pending = 0
+        app.state.max_pending = max_pending(os.getenv("FACE_TRANSFORMER_MAX_PENDING", DEFAULT_MAX_PENDING))
         app.state.load_ms = (perf_counter() - started) * 1000
         app.state.ready_delta_mib = (PROCESS.memory_info().rss - before) / MIB
         yield
@@ -59,17 +70,21 @@ def index():
 
 @app.get("/health")
 def health():
-    return {"status": "ready", "profile": "XQLFW center retry", "cutoffs": CUTOFFS}
+    return {"status": "ready", "profile": "XQLFW center retry", "cutoffs": CUTOFFS,
+            "inference_slots_per_worker": 1, "max_pending_per_worker": app.state.max_pending}
 
 
 @app.get("/usage")
 def usage():
     memory = PROCESS.memory_info()
+    cpu = PROCESS.cpu_times()
     return {
         "startup_ms": app.state.load_ms,
         "startup_rss_delta_mib": app.state.ready_delta_mib,
         "rss_mib": memory.rss / MIB,
         "peak_rss_mib": getattr(memory, "peak_wset", memory.rss) / MIB if os.name == "nt" else None,
+        "process_cpu_seconds": cpu.user + cpu.system,
+        "pending_comparisons": app.state.pending,
     }
 
 
@@ -88,16 +103,13 @@ def decode(upload):
     return image
 
 
-@app.post("/compare")
-def compare(image_a: UploadFile = File(...), image_b: UploadFile = File(...)):
-    received = perf_counter()
-    with app.state.lock:
-        started = perf_counter()
-        cpu = process_time()
-        images = [decode(image_a), decode(image_b)]
-        route, score, cutoff, same = app.state.pipeline.compare(images, app.state.mesh, CUTOFFS)
-        cpu_ms = (process_time() - cpu) * 1000
-        wall_ms = (perf_counter() - started) * 1000
+def process_pair(received, uploads):
+    started = perf_counter()
+    cpu = process_time()
+    images = [decode(upload) for upload in uploads]
+    route, score, cutoff, same = app.state.pipeline.compare(images, app.state.mesh, CUTOFFS)
+    cpu_ms = (process_time() - cpu) * 1000
+    wall_ms = (perf_counter() - started) * 1000
     return {
         "verdict": "SAME_PERSON" if same else "DIFFERENT_PERSON",
         "model": "FaceTransformerOctupletLoss",
@@ -113,10 +125,27 @@ def compare(image_a: UploadFile = File(...), image_b: UploadFile = File(...)):
     }
 
 
+@app.post("/compare")
+async def compare(image_a: UploadFile = File(...), image_b: UploadFile = File(...)):
+    received = perf_counter()
+    state = app.state
+    if state.pending >= state.max_pending:
+        raise HTTPException(503, "Comparison queue is full. Retry shortly.", headers={"Retry-After": "1"})
+    state.pending += 1
+    try:
+        async with state.inference:
+            return await run_in_threadpool(process_pair, received, (image_a, image_b))
+    finally:
+        state.pending -= 1
+
+
 if __name__ == "__main__":
     import uvicorn
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--max-pending", type=max_pending, default=DEFAULT_MAX_PENDING,
+                        help="maximum admitted comparisons per worker, including the active request")
     args = parser.parse_args()
+    os.environ["FACE_TRANSFORMER_MAX_PENDING"] = str(args.max_pending)
     uvicorn.run(app, host="127.0.0.1", port=args.port)

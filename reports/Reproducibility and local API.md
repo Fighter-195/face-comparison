@@ -41,3 +41,16 @@ Install 64-bit Python 3.11 with the Windows launcher. Extract `dist/face-transfo
 Setup installs the pinned CPU dependencies and fetches hash-verified checkpoints from their original publishers. The server can then run offline. Open the [local upload page](http://127.0.0.1:8000/), select two photos and read the verdict, route, similarity and cutoff. The API exposes `GET /health`, `GET /usage`, `GET /docs` and `POST /compare`. The compare endpoint accepts multipart fields `image_a` and `image_b`. Stop the server with Ctrl+C.
 
 The package uses the XQLFW settings associated with the 836/874 result. The historical HTTP concurrency plot in this report measures the earlier AdaFace IR-101 and FaceNet API. [Repository and current source](https://github.com/Fighter-195/face-comparison) · [Local API instructions](../local_api/README.md)
+
+### Refresh final CPU processing and concurrency results
+
+Use the installed API Python environment and point `--model-dir` at the folder populated by package setup. The fixture sampler also needs the XQLFW image dataset and the verified FaceTransformer vector cache. The runner starts one process, then two independent replicas, and sends real HTTP uploads to loopback.
+
+```powershell
+.\local_api\.venv\Scripts\python.exe .\current\benchmark_face_transformer_api.py --model-dir .\local_api\models
+& '.\.venv-cuda\Scripts\python.exe' .\current\benchmark_legacy_cascades.py
+& '.\.venv-cuda\Scripts\python.exe' .\current\benchmark_legacy_cascades.py --review
+& '.\.venv-cuda\Scripts\python.exe' .\current\build_mentor_pdf.py
+```
+
+The legacy scripts use saved paired evidence for both datasets to verify sampled live routes and verdicts. Run the timing jobs sequentially. Process CPU time counts model-worker threads. Elapsed processing and HTTP latency also reflect scheduler contention and the input mix.

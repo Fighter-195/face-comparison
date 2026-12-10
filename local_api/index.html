@@ -40,7 +40,9 @@
       result.textContent = [verdict, route,
         "Cosine similarity " + data.similarity_score.toFixed(4),
         "Cutoff " + data.cutoff_score.toFixed(4),
-        "Processing " + data.metrics.processing_ms.toFixed(1) + " ms"].join("\n");
+        "Processing " + data.metrics.processing_ms.toFixed(1) + " ms",
+        "Queue wait " + data.metrics.queue_ms.toFixed(1) + " ms",
+        "Process CPU " + data.metrics.process_cpu_ms.toFixed(1) + " ms"].join("\n");
       if (data.route === "raw_fallback") {
         result.textContent += "\nFallback compared a center crop. The crop may contain background or multiple faces.";
       }

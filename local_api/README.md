@@ -15,6 +15,12 @@ Use `GET /health` for the active cutoffs and `GET /usage` for startup and memory
 curl.exe -F "image_a=@C:\photos\first.jpg" -F "image_b=@C:\photos\second.jpg" http://127.0.0.1:8000/compare
 ```
 
-The response gives the verdict, selected route, cosine similarity, cutoff, processing time, lock wait, process CPU time and resident memory. Server times begin after multipart parsing. Client round-trip time also includes upload and response. Each request uses a shared inference lock. Use the health endpoint or OpenAPI documentation at `/docs` to verify the running service.
+The response gives the verdict, route, cosine similarity and cutoff. `processing_ms` measures the elapsed time for file read, decode, alignment, inference and decision. `process_cpu_ms` measures CPU consumed by this worker's threads during processing. `queue_ms` is the wait after multipart parsing and before processing starts. Client round-trip time also includes upload and response. `/usage` returns cumulative process CPU seconds and memory for the process serving that port.
+
+## Concurrent comparisons
+
+Each API process runs one comparison at a time and admits up to eight comparisons, including the active one. Beyond that limit, the service returns HTTP 503 with `Retry-After: 1`. Clients can retry after the indicated wait. Lower the limit with `Start.cmd --max-pending 4` to cap wait times sooner.
+
+To run two independent model processes, keep the first terminal open and start `Start.cmd --port 8001` in a second terminal. Both listen on loopback. A caller or gateway can alternate requests between the two ports. Each process holds a copy of the model. Measure client p95, accepted/attempted requests, and completed comparisons per second before increasing the replica count.
 
 Models come from [the FaceTransformer release](https://huggingface.co/Martlgap/FaceTransformerOctupletLoss), [OpenCV Zoo](https://github.com/opencv/opencv_zoo) and [Intel Open Model Zoo](https://github.com/openvinotoolkit/open_model_zoo).

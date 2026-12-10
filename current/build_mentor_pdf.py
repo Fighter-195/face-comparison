@@ -1,6 +1,5 @@
 """Typeset the benchmark, figure guide and reproducibility appendix as one PDF."""
 
-import csv
 from html import escape
 from pathlib import Path
 import re
@@ -8,25 +7,24 @@ from urllib.parse import quote, unquote
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
-from reportlab.lib.pagesizes import letter
+from reportlab.lib.pagesizes import landscape, letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (CondPageBreak, Image, KeepTogether, LongTable, PageBreak, Paragraph, Preformatted,
-                                SimpleDocTemplate, Spacer, TableStyle)
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, Image, KeepTogether, LongTable,
+                                NextPageTemplate, PageBreak, PageTemplate, Paragraph, Preformatted,
+                                Spacer, TableStyle)
+
+from mentor_metrics import export, read
 
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
-SOURCE = REPORTS / "Face verification project and benchmark.md"
 OUTPUT = REPORTS / "Face verification benchmark - Mentor report.pdf"
 BLUE = colors.HexColor("#18496d")
 INK = colors.HexColor("#162b39")
 PAGE_WIDTH = 501
 REPO = "https://github.com/Fighter-195/face-comparison/blob/main"
-AUDIT = ROOT / "runs/verification-audit"
-BASELINES = ("AdaFace", "AdaFaceIR101", "ArcFace", "AuraFace", "EdgeFace", "FaceNet", "SFace")
-POLICIES = ("AdaFaceIR101 + FaceNet fallback", "AdaFaceIR101 + EdgeFace review + FaceNet fallback")
 
 
 def fonts():
@@ -83,7 +81,10 @@ def build_table(lines):
     count = len(headings)
     if any(len(row) != count for row in cells):
         raise ValueError(f"Inconsistent table columns: {headings}")
-    if count == 2:
+    wide = headings[0] == "Data" and count == 17
+    if wide:
+        widths = [42, 134, 61, 33, 35, 39, 38, 46, 34, 39, 35, 39, 33, 34, 31, 31, 31]
+    elif count == 2:
         weights = (.30, .70)
     elif count == 10:
         weights = (.225, .132, *([.643 / 8] * 8))
@@ -95,21 +96,26 @@ def build_table(lines):
         weights = (.11, .38, *[(.51 / (count - 2))] * (count - 2))
     else:
         weights = (1 / count,) * count
-    font = 8.5 if count >= 8 else 9.3
+    if not wide:
+        widths = [PAGE_WIDTH * weight for weight in weights]
+    font = 8.2 if wide else 8.5 if count >= 8 else 9.3
     body = ParagraphStyle("Cell", fontName="Serif", fontSize=font, leading=font + 2.6, textColor=INK)
     heading = ParagraphStyle("Column", parent=body, fontName="Serif-Bold", textColor=colors.white)
     rows = [headings, *cells[2:]]
     table = LongTable([[Paragraph(inline(cell), heading if index == 0 else body) for cell in row]
                        for index, row in enumerate(rows)],
-                      colWidths=[PAGE_WIDTH * weight for weight in weights], repeatRows=1, hAlign="LEFT")
+                      colWidths=widths, repeatRows=1, hAlign="LEFT")
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), BLUE),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f0f5f8")]),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5), ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3 if wide else 5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 3 if wide else 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 2 if wide else 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2 if wide else 4),
         ("LINEBELOW", (0, -1), (-1, -1), .45, colors.HexColor("#c8d9e4")),
     ]))
+    if wide:
+        table.setStyle(TableStyle([("LINEABOVE", (0, 11), (-1, 11), .75, BLUE)]))
     return table
 
 
@@ -157,12 +163,14 @@ def add_markdown(story, content, style):
 
 
 def footer(canvas, document):
+    width = document.pageTemplate.pagesize[0]
+    margin = 23 if width > letter[0] else 55.5
     canvas.setStrokeColor(colors.HexColor("#c8d9e4"))
-    canvas.line(55.5, 42, 556.5, 42)
+    canvas.line(margin, 42, width - margin, 42)
     canvas.setFillColor(BLUE)
     canvas.setFont("Serif", 9)
-    canvas.drawString(55.5, 29, "Face verification benchmark")
-    canvas.drawRightString(556.5, 29, str(document.page))
+    canvas.drawString(margin, 29, "Face verification benchmark")
+    canvas.drawRightString(width - margin, 29, str(document.page))
 
 
 def markdown_table(headings, rows):
@@ -170,68 +178,57 @@ def markdown_table(headings, rows):
                      for row in (headings, ["---"] * len(headings), *rows))
 
 
-def accuracy_table(source, dataset):
-    lines = source.split(f"### {dataset}\n", 1)[1].splitlines()
-    start = next(i for i, line in enumerate(lines) if line.startswith("| Configuration"))
-    models = {}
-    for line in lines[start + 2:]:
-        if not line.startswith("|"):
-            break
-        row = [cell.strip() for cell in line.strip("|").split("|")]
-        models[row[0]] = row
-    rows = [models[name] for name in (*BASELINES, *POLICIES)]
-    for row in rows:
-        row[0] = row[0].replace("AdaFaceIR101", "AdaFace IR-101")
-        if row[0] == "AdaFace":
-            row[0] = "AdaFace IR-18"
-    with (AUDIT / f"{dataset}_face_transformer_verified.csv").open(encoding="utf-8", newline="") as stream:
-        total = next(row for row in csv.DictReader(stream) if row["route"] == "total")
-    tp, tn, fp, fn = (int(total[key]) for key in ("tp", "tn", "fp", "fn"))
-    n = tp + tn + fp + fn
-    rows.append(["FaceTransformer + landmark retry + raw fallback", f"{tp + tn}/{n}",
-                 f"{(tp + tn) / n:.2%}", "100.00%", f"{tp / (tp + fp):.2%}",
-                 f"{tp / (tp + fn):.2%}", f"{2 * tp / (2 * tp + fp + fn):.2%}",
-                 f"{fp / (fp + tn):.2%}", f"{fn / (fn + tp):.2%}"])
-    return markdown_table(["Configuration", "Correct / all", "Accuracy", "Coverage", "Precision",
-                           "Recall", "F1", "FMR", "FNMR"], rows)
+def combined_table():
+    rows = []
+    short_names = {
+        "IR-101 + EdgeFace review + FaceNet fallback": "IR-101 + EdgeFace + FaceNet",
+        "FaceTransformer + landmark retry + crop fallback": "FaceTransformer + retry + crop",
+    }
+    for r in export():
+        rows.append([
+            r["dataset"], short_names.get(r["configuration"], r["configuration"]),
+            f'{float(r["p50"]):.0f}/{float(r["p95"]):.0f} {r["timing_source"][0]}',
+            f'{float(r["cpu_ms"]):.0f}', f'{float(r["core_pct"]):.0f}%', f'{float(r["rss"]):.0f}',
+            f'{r["encoder_weights_mib"]:.1f}', f'{r["encoder_parameters_or_initializers"] / 1e6:.2f}',
+            f'{r["correct"]}/{r["attempts"]}',
+            *(f'{r[key] * 100:.2f}' for key in ("correct_per_attempt", "coverage", "precision", "recall", "f1", "fmr", "fnmr")),
+            f'{r["fp"]}/{r["fn"]}',
+        ])
+    return markdown_table(["Data", "Configuration", "Processing p50/p95 ms", "CPU ms", "CPU %", "RSS MiB",
+                           "Wt MiB", "Count M", "Right/N", "Acc.", "Cov.", "Prec.", "Recall",
+                           "F1", "FMR", "FNMR", "FP/FN"], rows)
 
 
-def cpu_table():
-    with (AUDIT / "cpu_profile.csv").open(encoding="utf-8", newline="") as stream:
-        rows = []
-        for record in csv.DictReader(stream):
-            name = record["model"]
-            if name not in BASELINES:
-                continue
-            name = {"AdaFace": "AdaFace IR-18", "AdaFaceIR101": "AdaFace IR-101"}.get(name, name)
-            numbers = [float(record[key]) for key in (
-                "checkpoint_mib", "load_ms", "processing_p50_ms", "processing_p95_ms",
-                "host_capacity_pct", "process_peak_rss_mib")]
-            rows.append([name, f'{int(record["parameters"]) / 1e6:.2f}M',
-                         *(f"{number:.1f}" for number in numbers[:4]), f"{numbers[4]:.1f}%",
-                         f"{numbers[5]:.0f}"])
-    return markdown_table(["Encoder", "Params / initializers", "Weights MiB", "Load ms",
-                           "Warm p50 ms", "Warm p95 ms", "CPU %", "Peak RSS MiB"], rows)
+def concurrency_table():
+    return markdown_table(
+        ["Workers", "Simultaneous", "Accepted / sent", "Proc. p50/p95 ms", "Queue p95 ms",
+         "Client p95 ms", "Done/s"],
+        [[r["workers"], r["concurrent"], f'{r["accepted"]}/{r["requests"]}',
+          f'{float(r["processing_p50_ms"]):.0f}/{float(r["processing_p95_ms"]):.0f}',
+          f'{float(r["queue_p95_ms"]):.0f}', f'{float(r["client_p95_ms"]):.0f}',
+          f'{float(r["completed_per_second"]):.2f}'] for r in read("face_transformer_http_summary.csv")],
+    )
 
 
 def main():
     fonts()
     style = styles()
-    source = SOURCE.read_text(encoding="utf-8")
     summary = (REPORTS / "Mentor summary.md").read_text(encoding="utf-8")
-    summary = summary.replace("{{CALFW}}", accuracy_table(source, "CALFW"))
-    summary = summary.replace("{{XQLFW}}", accuracy_table(source, "XQLFW"))
-    summary = summary.replace("{{CPU}}", cpu_table())
+    summary = summary.replace("{{COMPARISON}}", combined_table()).replace("{{HTTP}}", concurrency_table())
     summary = summary.replace("{{PLOTS}}", (REPORTS / "Plot guide.md").read_text(encoding="utf-8"))
     story = []
     for index, section in enumerate(summary.split("<!-- page -->")):
+        wide = "<!-- wide -->" in section
         if index:
-            story.append(PageBreak())
-        add_markdown(story, section, style)
-    pdf = SimpleDocTemplate(str(OUTPUT), pagesize=letter, title="Face verification project and benchmark",
-                            subject="CALFW and XQLFW CPU face verification benchmark",
-                            leftMargin=55.5, rightMargin=55.5, topMargin=47, bottomMargin=54)
-    pdf.build(story, onFirstPage=footer, onLaterPages=footer)
+            story.extend((NextPageTemplate("wide" if wide else "portrait"), PageBreak()))
+        add_markdown(story, section.replace("<!-- wide -->", ""), style)
+    pdf = BaseDocTemplate(str(OUTPUT), pagesize=letter, title="Face verification project and benchmark",
+                          subject="CALFW and XQLFW CPU face verification benchmark")
+    pdf.addPageTemplates([
+        PageTemplate("portrait", [Frame(49.5, 54, 513, 691)], pagesize=letter, onPage=footer),
+        PageTemplate("wide", [Frame(22, 48, 748, 526)], pagesize=landscape(letter), onPage=footer),
+    ])
+    pdf.build(story)
     print(OUTPUT)
 
 

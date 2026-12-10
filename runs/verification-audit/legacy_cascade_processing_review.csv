@@ -1,0 +1,3 @@
+dataset,model,attempts,primary,review,fallback,processing_p50_ms,processing_p95_ms,cpu_mean_ms,process_core_pct,rss_max_mib
+CALFW,AdaFaceIR101 + EdgeFace review + FaceNet fallback,64,62,1,1,242.48549999902025,250.25580001238268,940.673828125,391.0788438024911,1138.55859375
+XQLFW,AdaFaceIR101 + EdgeFace review + FaceNet fallback,64,50,0,14,237.64820000360487,246.15419999463484,796.38671875,391.94753154087283,1141.30859375
