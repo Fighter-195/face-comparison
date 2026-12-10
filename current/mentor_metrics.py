@@ -87,6 +87,7 @@ def comparison_rows():
                        **{field: float(row[field]) for field in
                           ("correct_per_attempt", "coverage", "precision", "recall", "f1", "fmr", "fnmr")},
                        tp=tp, tn=tn, fp=fp, fn=fn, **profile,
+                       effective_cpu_cores=float(profile["core_pct"]) / 100,
                        encoder_parameters_or_initializers=parameters, encoder_weights_mib=weights)
 
 

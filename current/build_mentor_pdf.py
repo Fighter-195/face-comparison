@@ -187,24 +187,24 @@ def combined_table():
     for r in export():
         rows.append([
             r["dataset"], short_names.get(r["configuration"], r["configuration"]),
-            f'{float(r["p50"]):.0f}/{float(r["p95"]):.0f} {r["timing_source"][0]}',
-            f'{float(r["cpu_ms"]):.0f}', f'{float(r["core_pct"]):.0f}%', f'{float(r["rss"]):.0f}',
+            f'{float(r["p50"]):.0f} {r["timing_source"][0]}',
+            f'{float(r["cpu_ms"]):.0f}', f'{r["effective_cpu_cores"]:.1f}', f'{float(r["rss"]):.0f}',
             f'{r["encoder_weights_mib"]:.1f}', f'{r["encoder_parameters_or_initializers"] / 1e6:.2f}',
             f'{r["correct"]}/{r["attempts"]}',
             *(f'{r[key] * 100:.2f}' for key in ("correct_per_attempt", "coverage", "precision", "recall", "f1", "fmr", "fnmr")),
             f'{r["fp"]}/{r["fn"]}',
         ])
-    return markdown_table(["Data", "Configuration", "Processing p50/p95 ms", "CPU ms", "CPU %", "RSS MiB",
+    return markdown_table(["Data", "Configuration", "Typical time (ms)", "CPU work (ms)", "CPU cores", "Memory (MiB)",
                            "Wt MiB", "Count M", "Right/N", "Acc.", "Cov.", "Prec.", "Recall",
                            "F1", "FMR", "FNMR", "FP/FN"], rows)
 
 
 def concurrency_table():
     return markdown_table(
-        ["Workers", "Simultaneous", "Accepted / sent", "Proc. p50/p95 ms", "Queue p95 ms",
-         "Client p95 ms", "Done/s"],
+        ["App copies", "Uploads at once", "Accepted / sent", "Process p95 (ms)", "Wait p95 (ms)",
+         "Total p95 (ms)", "Completed / sec"],
         [[r["workers"], r["concurrent"], f'{r["accepted"]}/{r["requests"]}',
-          f'{float(r["processing_p50_ms"]):.0f}/{float(r["processing_p95_ms"]):.0f}',
+          f'{float(r["processing_p95_ms"]):.0f}',
           f'{float(r["queue_p95_ms"]):.0f}', f'{float(r["client_p95_ms"]):.0f}',
           f'{float(r["completed_per_second"]):.2f}'] for r in read("face_transformer_http_summary.csv")],
     )

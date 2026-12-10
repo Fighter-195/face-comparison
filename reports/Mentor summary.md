@@ -2,12 +2,14 @@
 
 ## Results at a glance
 
-The service compares two photos of a claimed identity. CALFW tests differences in age. XQLFW tests differences in image quality. The benchmark measures correct decisions, error types, and how long the CPU takes to process each pair.
+The service compares two photos of a claimed identity. CALFW tests age differences. XQLFW tests image quality differences.
 
 | Dataset | Best observed pipeline | Accuracy | False matches | Missed matches |
 | --- | --- | --- | --- | --- |
 | CALFW | AdaFace IR-101 + EdgeFace review + FaceNet fallback | 856/914 (93.65%) | 5 | 53 |
 | XQLFW | FaceTransformer + landmark retry + center-crop fallback | 836/874 (95.65%) | 6 | 32 |
+
+**FaceTransformer took about a tenth of a second per pair (102 ms)** with one comparison at a time and the app ready.
 
 The older **95.23%** was 5,714/6,000 on CALFW's ten published folds, with a cutoff calibrated on the other nine folds each time. The figures above use fixed cutoffs and hold out identities. The XQLFW cohort was reused during development, so its 95.65% is exploratory.
 
@@ -26,38 +28,38 @@ Fit pairs trained optional small heads while the encoders stayed frozen. Calibra
 
 Accuracy = (TP + TN) / all pairs. Coverage = scored / all pairs. A pair without a decision stays in the accuracy denominator. On scored pairs, precision = TP / (TP + FP), recall = TP / (TP + FN), F1 = 2TP / (2TP + FP + FN), false-match rate (FMR) = FP / (FP + TN), and false non-match rate (FNMR) = FN / (TP + FN).
 
-TP counts genuine matches, TN counts impostor rejections, FP counts impostor matches and FN counts rejected genuine pairs.
-
-[Detailed study and references](Face%20verification%20benchmark%20audit.md) · [NIST 1:1 face verification](https://pages.nist.gov/frvt/html/frvt11.html)
-
 <!-- page -->
 <!-- wide -->
 ## Model and pipeline comparison
 
-Processing times are per warm pair. CPU % uses one logical core as 100%. Right/N counts correct decisions out of all attempts. Accuracy, coverage, precision, recall, F1, FMR and FNMR are percentages.
+**Typical time** is the middle time (median) for a pair after the model has loaded. This is called warm processing. It covers reading both photos, finding and aligning faces, and making a decision. Right/N counts correct decisions out of all attempts. Accuracy, coverage, precision, recall, F1, FMR and FNMR are percentages.
 
 {{COMPARISON}}
 
-A uses the 24-pair CALFW aligned profile for each encoder, with an interpolated p95. B measures the full routed policy on 64 test pairs from the stated dataset. The draw exercised review once on CALFW and zero times on XQLFW. A forced two-model review test measured 256/261 ms (p50/p95). C measures 32 sequential XQLFW HTTP comparisons with one process. The two C rows share that timing. B and C use nearest-rank p95.
+A uses 24 aligned CALFW pairs for each encoder. B uses 64 test pairs from the stated dataset and measures the whole pipeline. Review ran once in the CALFW sample and zero times in the XQLFW sample. Running both review models every time took 256 ms typically. C uses 32 XQLFW comparisons through the API, one at a time. Both C rows share that timing.
 
-CPU ms is user plus kernel time consumed by model-process threads. CPU % divides their CPU time by processing wall time. RSS is process resident memory (profile peak for A, maximum sampled RSS for B and C). Wt and Count cover encoder files, with count measured as network parameters or floating-point ONNX initializers. [Combined metrics CSV and error counts](../runs/verification-audit/mentor_combined_metrics.csv) · [Full variant metrics](../runs/verification-audit/metrics.csv)
+**CPU work** adds up time across the app's threads. Several cores can work at once, so this can exceed the time you wait. **CPU cores** shows how many logical cores' worth of work the app averaged. The older 400% label meant about four cores. Memory is the highest recorded for the app. Wt is encoder file size. Count is the number of parameters or stored values, in millions.
+
+[Combined metrics and exact timings](../runs/verification-audit/mentor_combined_metrics.csv) · [Full variant metrics](../runs/verification-audit/metrics.csv)
 
 <!-- page -->
 ## CPU processing and concurrent uploads
 
-**Processing time is the main speed measure.** The timer starts as the worker begins reading and decoding the two uploads. It covers landmark detection, alignment or retry, embeddings, and the decision. Files are already parsed from the HTTP request at that point. Queue time is the server wait from admission to that start. Client time is the complete HTTP request and response from the caller's view.
+**Processing** is the time the app spends comparing the photos. **Wait** is time in the app's queue before it starts comparing. **Total** is the caller's wait from sending both photos to receiving the result, including upload and reply.
 
-Process CPU time counts all threads in the API worker during the processing window. For example, 600 CPU ms during 200 ms of elapsed processing is three logical cores on average, or 300% on the one-core scale. Other laptop apps can still slow elapsed time through contention. Their CPU time does not enter these figures.
+For one comparison at a time, FaceTransformer averaged about **3.2 CPU cores** and **348 ms of CPU work** per pair. The cores worked at the same time, so the typical processing time you wait for was **102 ms**. The CPU work figure counts only the app's own process.
+
+**p95** describes the slower requests. A total p95 of 887 ms means about 95% of completed requests in that test finished within 887 ms. The model's 95.65% accuracy describes how often it made the right decision.
 
 ### Final FaceTransformer API under load
 
 {{HTTP}}
 
-Requests were released together on localhost. Each replica runs one model comparison at a time and admits up to eight comparisons, including the active one. Two replicas were separate processes on separate ports. The client alternated requests between ports. The 32 test fixtures included 28 aligned and four fallback pairs. Width 1 used 32 one-request bursts. Other widths used 12 bursts each. p50 is the median. p95 is the 95th-percentile observation by nearest rank for accepted requests. Done/s is the median of completed requests per elapsed burst second.
+Each app copy can run one comparison at a time and take up to eight comparisons including the active one. We sent requests together on the same laptop. The test used 32 pairs, including four fallback pairs. We ran 32 single requests and 12 batches at each other load level. For two copies, we split the requests between their two ports. The raw results record the percentile and throughput calculations.
 
-With one worker, moving from one to eight simultaneous uploads kept processing p95 near 136 ms and increased client p95 from 153 to 887 ms. The queue accounted for most of the extra wait. At eight uploads, two replicas lowered client p95 to 573 ms while raising processing p95 to 166 ms. The two processes had to share the CPU but each had fewer requests waiting.
+With one app copy, eight uploads at once kept the slower processing time near 136 ms. The slower total time rose from 153 ms to 887 ms because the uploads waited in line. Using two copies brought the total down to 573 ms at the same load. The two copies shared the CPU and each had a shorter line.
 
-At 16 simultaneous uploads the single worker accepted 96 of 192 attempts. Two replicas accepted all 192. Read accepted/sent next to p95 because refused requests never reach inference. Every accepted route, cutoff, score and verdict was checked against the saved policy. The earlier 162 ms sequential median used a different fixture draw and runtime and remains in the audit.
+With 16 uploads at once, one copy accepted 96 of 192 attempts. Two copies accepted all 192. Read the accepted count beside the times because the times describe accepted requests. We checked each accepted result against the saved benchmark. The earlier 162 ms figure came from a separate run with different test pairs and stays in the audit.
 
 ### How to handle multiple requests
 
@@ -122,3 +124,5 @@ With 64-bit Python 3.11 installed, extract the Windows ZIP or open `local_api/`.
 Open [the upload page](http://127.0.0.1:8000/). The result includes the score, cutoff, route, processing time and queue time. `/usage` gives process CPU time and resident memory. To start a second local replica, open another terminal and run `Start.cmd --port 8001`. The client or gateway must distribute requests across the ports.
 
 The default limit is eight admitted comparisons per process. Set a lower limit with `Start.cmd --max-pending 4` if you prefer to refuse a burst sooner. Setup verifies published model hashes. The installed service runs offline on loopback. [API setup and endpoints](../local_api/README.md) · [Repository](https://github.com/Fighter-195/face-comparison)
+
+TP counts genuine matches, TN counts impostor rejections, FP counts impostor matches and FN counts rejected genuine pairs. [Detailed study and references](Face%20verification%20benchmark%20audit.md) · [NIST 1:1 face verification](https://pages.nist.gov/frvt/html/frvt11.html)
