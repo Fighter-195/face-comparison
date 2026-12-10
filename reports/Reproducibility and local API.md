@@ -1,0 +1,43 @@
+## 10. Reproduce the benchmark and run the local API
+
+The repository's main branch contains the current study. Earlier project files are in `archive/`.
+
+| Path | Contents |
+| --- | --- |
+| `current/` | Dataset preparation, scoring, calibration, evaluations, runtime tests and report generation |
+| `runs/verification-audit/` | Benchmark tables, scalar score evidence for the final policy, plots, model hashes and recorded measurements |
+| `reports/` | Mentor report, detailed benchmark audit and this reproducibility guide |
+| `local_api/` and `dist/` | Source setup and downloadable Windows ZIP for the FaceTransformer CPU API |
+| `archive/` | Original project and historical benchmark files |
+
+### Replay the final numbers from a clean checkout
+
+With Python 3.11 available, run the following command in the repository root. It needs only the Python standard library and the committed scalar evidence. It calibrates aligned and fallback routes from the calibration rows, applies the frozen thresholds to the test rows and checks all four confusion counts by route against the verified exports. It should print 842/914 (92.12%) for CALFW and 836/874 (95.65%) for XQLFW.
+
+```powershell
+py -3.11 current/replay_final.py
+```
+
+This replay starts from saved scores and split assignments. Use the full benchmark workspace to audit identity membership or rerun model inference from the images. Retrieve CALFW and XQLFW from their original sources, prepare their pair lists and images, and restore the checkpoints listed by SHA-256 in the checkpoint manifest. The detailed benchmark audit records the dataset formats, runtime versions, caches and preparation commands. Set up the benchmark environment and run the following modes from the root.
+
+```powershell
+& '.\Run Benchmark.cmd' verify
+& '.\Run Benchmark.cmd' scores
+& '.\Run Benchmark.cmd' face-transformer
+& '.\Run Benchmark.cmd' latency
+```
+
+`verify` checks the recorded evidence. `scores` fills missing encoder caches and regenerates the original comparison. `face-transformer` runs or reuses final-model caches and measures sequential CPU processing. `latency` refreshes timing on the host and exercises the earlier IR-101 API. The full workspace uses benchmark photos, pre-trained weights and private local caches omitted from the public release. Timing values depend on hardware and load.
+
+### Start the final FaceTransformer API on Windows
+
+Install 64-bit Python 3.11 with the Windows launcher. Extract `dist/face-transformer-local-api.zip` or open the source folder `local_api/`. Open PowerShell in that folder, then run the following.
+
+```powershell
+ .\Setup.cmd
+ .\Start.cmd
+```
+
+Setup installs the pinned CPU dependencies and fetches hash-verified checkpoints from their original publishers. The server can then run offline. Open the [local upload page](http://127.0.0.1:8000/), select two photos and read the verdict, route, similarity and cutoff. The API exposes `GET /health`, `GET /usage`, `GET /docs` and `POST /compare`. The compare endpoint accepts multipart fields `image_a` and `image_b`. Stop the server with Ctrl+C.
+
+The package uses the XQLFW settings associated with the 836/874 result. The historical HTTP concurrency plot in this report measures the earlier AdaFace IR-101 and FaceNet API. [Repository and current source](https://github.com/Fighter-195/face-comparison) · [Local API instructions](../local_api/README.md)

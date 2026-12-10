@@ -13,4 +13,13 @@ lfw-images/
 *.zip
 *.tgz
 /data/
-/runs/
+!.gitignore
+.venv-cuda/
+/datasets/
+/runs/*
+!/runs/verification-audit/
+/runs/verification-audit/*
+!/runs/verification-audit/*.csv
+!/runs/verification-audit/*.png
+!/runs/verification-audit/*.json
+!/dist/face-transformer-local-api.zip

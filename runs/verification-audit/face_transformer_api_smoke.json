@@ -1,0 +1,16 @@
+{
+  "verified_routes": [
+    "/",
+    "/health",
+    "/compare",
+    "/usage"
+  ],
+  "request_status": 200,
+  "fixture_count": 1,
+  "usage_after_request": {
+    "startup_ms": 5045.421799994074,
+    "startup_rss_delta_mib": 687.7734375,
+    "rss_mib": 804.9921875,
+    "peak_rss_mib": 806.0078125
+  }
+}

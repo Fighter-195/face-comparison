@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local face comparison</title>
+<style>
+  body { font: 1rem system-ui,sans-serif; color: #142635; background: #f6f8fa; }
+  main { max-width: 39rem; margin: 8vh auto; padding: 1.5rem; }
+  form, output { background: white; padding: 1.25rem; border: 1px solid #d8e2e9; border-radius: .6rem; }
+  label, input, output { display: block; }
+  input { margin: .4rem 0 1.2rem; max-width: 100%; }
+  button { font: inherit; background: #17466a; color: white; padding: .65rem 1rem; border: 0; border-radius: .3rem; }
+  output { margin-top: 1rem; white-space: pre-wrap; }
+  output:empty { display: none; }
+</style>
+<main>
+  <h1>Compare two photos</h1>
+  <p>FaceTransformer processes the images on this computer.</p>
+  <form id="compare">
+    <label>First image <input type="file" name="image_a" accept="image/*" required></label>
+    <label>Second image <input type="file" name="image_b" accept="image/*" required></label>
+    <button>Compare photos</button>
+  </form>
+  <output id="result" aria-live="polite"></output>
+</main>
+<script>
+  const form = document.querySelector("#compare");
+  const result = document.querySelector("#result");
+  const button = form.querySelector("button");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    result.textContent = "Comparing…";
+    try {
+      const response = await fetch("/compare", {method: "POST", body: new FormData(form)});
+      const data = await response.json();
+      if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Invalid upload");
+      const verdict = data.verdict === "SAME_PERSON" ? "Match" : "Non-match";
+      const route = data.route === "aligned" ? "Both faces aligned" : "Center-crop fallback";
+      result.textContent = [verdict, route,
+        "Cosine similarity " + data.similarity_score.toFixed(4),
+        "Cutoff " + data.cutoff_score.toFixed(4),
+        "Processing " + data.metrics.processing_ms.toFixed(1) + " ms"].join("\n");
+      if (data.route === "raw_fallback") {
+        result.textContent += "\nFallback compared a center crop. The crop may contain background or multiple faces.";
+      }
+    } catch (error) {
+      result.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</html>

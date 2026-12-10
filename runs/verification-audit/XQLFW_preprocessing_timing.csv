@@ -1,0 +1,5 @@
+dataset,preprocessing,requests,scored,processing_p50_ms,processing_p95_ms,process_cpu_mean_ms
+XQLFW,YuNet with landmark alignment,96,80,115.48905000381637,119.62557500010007,157.87760416666666
+XQLFW,YuNet with box crop only,96,80,113.20569999224972,118.60747500031721,153.64583333333334
+XQLFW,Center crop without detection,96,96,97.51229999528732,102.04782499931753,153.80859375
+XQLFW,Landmark alignment with no-face retry,96,80,113.27480000181822,118.21525000414113,155.2734375

@@ -1,0 +1,9 @@
+dataset,split,same,different
+CALFW,fit,1645,954
+CALFW,calibration,613,111
+CALFW,test,742,172
+CALFW,cross_partition_excluded,0,1763
+XQLFW,fit,1672,933
+XQLFW,calibration,633,127
+XQLFW,test,695,179
+XQLFW,cross_partition_excluded,0,1761

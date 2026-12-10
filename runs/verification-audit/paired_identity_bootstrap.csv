@@ -1,0 +1,93 @@
+dataset,model,variant,operating,baseline,delta_pp,approximate_lo_pp,approximate_hi_pp
+CALFW,SFace,frozen,balanced,AdaFaceIR101 frozen balanced,-3.8293216630197024,-6.0365076718978425,-1.9476461038961062
+CALFW,SFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-3.8293216630197024,-6.0365076718978425,-1.9476461038961062
+CALFW,SFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-3.7199124726477018,-6.11150619985412,-1.8283116883116897
+CALFW,SFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-3.7199124726477018,-6.11150619985412,-1.8283116883116897
+CALFW,FaceNet,frozen,balanced,AdaFaceIR101 frozen balanced,-13.019693654266963,-15.725424638382155,-10.39313729223388
+CALFW,FaceNet,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-21.444201312910284,-24.65953173981191,-18.306817139187082
+CALFW,FaceNet,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-9.19037199124727,-11.790561522943818,-6.634351197656385
+CALFW,FaceNet,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-22.5382932166302,-25.771717380714172,-19.521044690186425
+CALFW,AdaFace,frozen,balanced,AdaFaceIR101 frozen balanced,-3.7199124726477018,-5.307119330390544,-2.272665847665848
+CALFW,AdaFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-3.7199124726477018,-5.307119330390544,-2.272665847665848
+CALFW,AdaFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-1.8599562363238564,-3.420114854303896,-0.5514627678432175
+CALFW,AdaFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-7.877461706783373,-9.82043528836367,-6.057268722466961
+CALFW,EdgeFace,frozen,balanced,AdaFaceIR101 frozen balanced,-2.516411378555805,-4.176698745911314,-1.2269767664539604
+CALFW,EdgeFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-2.516411378555805,-4.176698745911314,-1.2269767664539604
+CALFW,EdgeFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-2.9540481400437635,-4.666875712656784,-1.6198113285095141
+CALFW,EdgeFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-3.7199124726477018,-5.370650842727647,-2.296313434584748
+CALFW,AuraFace,frozen,balanced,AdaFaceIR101 frozen balanced,-3.063457330415753,-5.59297415977031,-1.1492610837438433
+CALFW,AuraFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-15.207877461706786,-17.88153602846694,-12.813022500358286
+CALFW,AuraFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-6.345733041575496,-8.624811949280033,-4.3478260869565215
+CALFW,AuraFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-22.5382932166302,-25.70094308955826,-19.52533666318971
+CALFW,AdaFaceIR101,frozen,balanced,AdaFaceIR101 frozen balanced,0.0,0.0,0.0
+CALFW,AdaFaceIR101,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,0.2188183807439792,0.0,0.5788389148494281
+CALFW,AdaFaceIR101,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-0.4376367614879695,-1.0204081632653061,0.11359025427774255
+CALFW,AdaFaceIR101,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-0.1094091903719896,-0.5974673361059035,0.3484523370096497
+CALFW,ArcFace,frozen,balanced,AdaFaceIR101 frozen balanced,-0.2188183807439903,-1.3378614752728228,0.5754740001626777
+CALFW,ArcFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-0.2188183807439903,-1.3378614752728228,0.5754740001626777
+CALFW,ArcFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-0.3282275711159799,-1.0741716662870462,0.11849397861944982
+CALFW,ArcFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-0.2188183807439903,-1.3158255820671327,0.6250162930135558
+CALFW,AdaFaceIR101 + FaceNet fallback,cascade,balanced,AdaFaceIR101 frozen balanced,1.7505470459518557,0.9211461311309544,2.790517565086781
+CALFW,AdaFaceIR101 + FaceNet fallback,cascade,fmr_1pct,AdaFaceIR101 frozen balanced,1.2035010940918967,0.4272711205372924,2.405035775744947
+CALFW,AdaFaceIR101 + EdgeFace review + FaceNet fallback,cascade,balanced,AdaFaceIR101 frozen balanced,1.969365426695835,0.9625135091632366,3.077142857142856
+CALFW,AdaFaceIR101 + EdgeFace review + FaceNet fallback,cascade,fmr_1pct,AdaFaceIR101 frozen balanced,0.547045951859948,-0.3666365280289331,1.7857142857142856
+CALFW,AuraFace + SFace review,cascade,balanced,AdaFaceIR101 frozen balanced,-2.844638949671774,-5.418396254715354,-0.8925864309340068
+CALFW,AuraFace + SFace review,cascade,fmr_1pct,AdaFaceIR101 frozen balanced,-12.035010940919044,-14.362362459897293,-9.91632812353063
+CALFW,EdgeFace fast path + IR-101 review,global_calibration,balanced,AdaFaceIR101 frozen balanced,-0.4376367614879695,-1.6686905208406317,0.508407099257907
+CALFW,EdgeFace fast path + IR-101 review,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,-0.4376367614879695,-1.6686905208406317,0.508407099257907
+CALFW,EdgeFace fast path + ArcFace review,global_calibration,balanced,AdaFaceIR101 frozen balanced,-0.8752735229759279,-2.375947780359545,0.11851533899026574
+CALFW,EdgeFace fast path + ArcFace review,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,-0.8752735229759279,-2.375947780359545,0.11851533899026574
+CALFW,ArcFace + IR-101 fusion,global_calibration,balanced,AdaFaceIR101 frozen balanced,0.1094091903719896,-0.6461028075314545,0.6445029997722276
+CALFW,ArcFace + IR-101 fusion,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,0.1094091903719896,-0.6461028075314545,0.6445029997722276
+CALFW,ArcFace + raw FaceNet fallback,global_calibration,balanced,AdaFaceIR101 frozen balanced,0.7658643326039383,-0.5687230750152317,2.1518408052485642
+CALFW,ArcFace + raw FaceNet fallback,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,0.7658643326039383,-0.5687230750152317,2.1518408052485642
+CALFW,EdgeFace + IR-101 review + raw fallback,global_calibration,balanced,AdaFaceIR101 frozen balanced,0.8752735229759279,-0.6667597765363129,2.4086735898720746
+CALFW,EdgeFace + IR-101 review + raw fallback,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,0.8752735229759279,-0.6667597765363129,2.4086735898720746
+CALFW,SFace fast path + AuraFace review,global_calibration,balanced,AdaFaceIR101 frozen balanced,-2.6258205689277947,-4.833689891789687,-0.8987317896238644
+CALFW,SFace fast path + AuraFace review,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,-3.5010940919037226,-5.440715959897487,-1.956459270364818
+XQLFW,SFace,frozen,balanced,AdaFaceIR101 frozen balanced,-4.11899313501144,-6.29081304732064,-2.0877921453228474
+XQLFW,SFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-4.11899313501144,-6.29081304732064,-2.0877921453228474
+XQLFW,SFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-3.775743707093826,-5.94969012760708,-1.6610521061057277
+XQLFW,SFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-8.123569794050345,-10.609832706874709,-5.540793153843253
+XQLFW,FaceNet,frozen,balanced,AdaFaceIR101 frozen balanced,-9.839816933638446,-12.670396605413542,-7.089328683380485
+XQLFW,FaceNet,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-26.31578947368421,-30.055815328885355,-22.66962064635863
+XQLFW,FaceNet,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-6.178489702517165,-9.039027252999366,-3.4761450688811646
+XQLFW,FaceNet,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-23.45537757437071,-27.046886224809715,-19.858063874021322
+XQLFW,AdaFace,frozen,balanced,AdaFaceIR101 frozen balanced,-2.0594965675057253,-4.181195076159671,0.0
+XQLFW,AdaFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-10.183066361556058,-12.665732461042806,-7.751064410480349
+XQLFW,AdaFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-5.263157894736848,-7.7006665789200595,-2.924617975384656
+XQLFW,AdaFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-19.565217391304344,-22.90962156517869,-16.392926456621385
+XQLFW,EdgeFace,frozen,balanced,AdaFaceIR101 frozen balanced,0.3432494279176246,-1.639344262295082,2.2977609043511267
+XQLFW,EdgeFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,0.11441647597254523,-1.7085257590414078,1.8764737239398908
+XQLFW,EdgeFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,0.9153318077803174,-1.2543117362532086,2.8865704545392914
+XQLFW,EdgeFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-1.4874141876430214,-3.551695236689102,0.6049887332311151
+XQLFW,AuraFace,frozen,balanced,AdaFaceIR101 frozen balanced,-17.276887871853553,-20.59800664451827,-14.175063149031718
+XQLFW,AuraFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-27.68878718535469,-31.386127933675432,-24.196872588527825
+XQLFW,AuraFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-20.480549199084663,-24.17026447191054,-17.10030913227736
+XQLFW,AuraFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-36.04118993135012,-40.21748138361759,-31.99094754185033
+XQLFW,AdaFaceIR101,frozen,balanced,AdaFaceIR101 frozen balanced,0.0,0.0,0.0
+XQLFW,AdaFaceIR101,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,-1.6018306636155555,-2.696524191248693,-0.6451612903225806
+XQLFW,AdaFaceIR101,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,-0.6864988558352381,-2.090880078684957,0.7095834509662994
+XQLFW,AdaFaceIR101,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-9.49656750572082,-11.69506350269553,-7.255750984604371
+XQLFW,ArcFace,frozen,balanced,AdaFaceIR101 frozen balanced,2.631578947368418,1.224910256632586,4.3174249971894545
+XQLFW,ArcFace,frozen,fmr_1pct,AdaFaceIR101 frozen balanced,2.8604118993134975,1.408327155917964,4.606077630234933
+XQLFW,ArcFace,trained_embedding_head,balanced,AdaFaceIR101 frozen balanced,1.7162471395881007,0.1201923076923077,3.3224292903297155
+XQLFW,ArcFace,trained_embedding_head,fmr_1pct,AdaFaceIR101 frozen balanced,-1.4874141876430214,-3.2751489167761902,0.3341037190031229
+XQLFW,AdaFaceIR101 + FaceNet fallback,cascade,balanced,AdaFaceIR101 frozen balanced,17.505720823798633,14.197898429958183,21.242967693164637
+XQLFW,AdaFaceIR101 + FaceNet fallback,cascade,fmr_1pct,AdaFaceIR101 frozen balanced,11.67048054919908,8.48174267216847,15.293161373484713
+XQLFW,AdaFaceIR101 + EdgeFace review + FaceNet fallback,cascade,balanced,AdaFaceIR101 frozen balanced,18.077803203661325,14.70783112019067,21.94066040861117
+XQLFW,AdaFaceIR101 + EdgeFace review + FaceNet fallback,cascade,fmr_1pct,AdaFaceIR101 frozen balanced,11.89931350114416,8.777963684596077,15.621978434328549
+XQLFW,AuraFace + SFace review,cascade,balanced,AdaFaceIR101 frozen balanced,-12.471395881006863,-15.740210693699067,-9.691673731775548
+XQLFW,AuraFace + SFace review,cascade,fmr_1pct,AdaFaceIR101 frozen balanced,-24.37070938215103,-27.95008219198981,-21.076233183856502
+XQLFW,EdgeFace fast path + IR-101 review,global_calibration,balanced,AdaFaceIR101 frozen balanced,1.258581235697942,0.10928068859602129,2.598795604114753
+XQLFW,EdgeFace fast path + IR-101 review,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,1.258581235697942,0.10928068859602129,2.598795604114753
+XQLFW,EdgeFace fast path + ArcFace review,global_calibration,balanced,AdaFaceIR101 frozen balanced,3.89016018306636,2.0896779333105724,5.811636465290116
+XQLFW,EdgeFace fast path + ArcFace review,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,2.1739130434782594,0.7914750172335925,3.7897310513447433
+XQLFW,ArcFace + IR-101 fusion,global_calibration,balanced,AdaFaceIR101 frozen balanced,2.631578947368418,1.4441657478868064,4.009996328008156
+XQLFW,ArcFace + IR-101 fusion,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,1.830663615560646,0.821524174285479,3.055351145871459
+XQLFW,ArcFace + raw FaceNet fallback,global_calibration,balanced,AdaFaceIR101 frozen balanced,15.675057208237986,12.381898584905661,19.470752171468504
+XQLFW,ArcFace + raw FaceNet fallback,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,16.132723112128144,12.78888189625327,19.97459630937361
+XQLFW,EdgeFace + IR-101 review + raw fallback,global_calibration,balanced,AdaFaceIR101 frozen balanced,16.704805491990847,13.425788466613882,20.613389361092533
+XQLFW,EdgeFace + IR-101 review + raw fallback,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,13.043478260869568,9.999722530521643,16.838606281670454
+XQLFW,SFace fast path + AuraFace review,global_calibration,balanced,AdaFaceIR101 frozen balanced,-6.292906178489699,-8.397050001034362,-4.230193144767549
+XQLFW,SFace fast path + AuraFace review,global_calibration,fmr_1pct,AdaFaceIR101 frozen balanced,-6.178489702517165,-8.266898875307216,-4.123438768216896

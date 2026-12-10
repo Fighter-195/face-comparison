@@ -1,0 +1,6 @@
+{
+  "AdaFaceIR101": 0.227061465382576,
+  "FaceNet": 0.3881542682647705,
+  "calibration_pairs": 6000,
+  "calibration_folder": "CALFW-ir101-edgeface-fallback-cuda"
+}

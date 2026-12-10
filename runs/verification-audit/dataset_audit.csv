@@ -1,0 +1,3 @@
+dataset,images,identities,shared_identities,pairs_without_shared_identity
+CALFW,7156,2996,2207,883
+XQLFW,7263,3743,2207,1042

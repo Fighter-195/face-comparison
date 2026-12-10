@@ -1,0 +1,13 @@
+dataset,model,scored,max_absolute_score_delta,mean_absolute_score_delta,outside_1e4_tolerance
+CALFW,AdaFace,5872,0.0,0.0,0
+CALFW,AdaFaceIR101,5872,0.0,0.0,0
+CALFW,AuraFace,5872,0.0,0.0,0
+CALFW,EdgeFace,5872,0.0,0.0,0
+CALFW,FaceNet,5872,0.0,0.0,0
+CALFW,SFace,5872,0.0,0.0,0
+XQLFW,AdaFace,4833,0.0,0.0,0
+XQLFW,AdaFaceIR101,4833,0.0,0.0,0
+XQLFW,AuraFace,4833,0.0,0.0,0
+XQLFW,EdgeFace,4833,0.0,0.0,0
+XQLFW,FaceNet,4833,0.0,0.0,0
+XQLFW,SFace,4833,0.0,0.0,0
